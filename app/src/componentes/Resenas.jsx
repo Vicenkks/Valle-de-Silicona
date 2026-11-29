@@ -51,22 +51,30 @@ export default function Resenas({ rutaId }) {
 
   if (cargando) {
     return (
-      <p className="lista estado" role="status">
-        Cargando reseñas…
-      </p>
+      <section className="lista resenas" aria-live="polite">
+        <p className="estado" role="status">
+          Cargando reseñas…
+        </p>
+      </section>
     );
   }
+
   if (error) {
     return (
-      <p className="lista estado error" role="alert">
-        {error}
-      </p>
+      <section className="lista resenas" aria-live="assertive">
+        <p className="estado error" role="alert">
+          {error}
+        </p>
+      </section>
     );
   }
 
   return (
     <section className="lista resenas" aria-labelledby="titulo-resenas">
-      <h3 id="titulo-resenas">Reseñas de esta ruta ({resenas.length})</h3>
+      <div className="resenas-encabezado">
+        <h3 id="titulo-resenas">Reseñas de esta ruta</h3>
+        <span className="chip">{resenas.length}</span>
+      </div>
 
       {errorBorrar && (
         <p className="estado error" role="alert">
@@ -80,25 +88,36 @@ export default function Resenas({ rutaId }) {
         <ul>
           {resenas.map((resena) => (
             <li key={resena.id} className="resena">
-              <strong>{resena.nombre}</strong>{" "}
-              <span>{resena.puntuacion}/10</span>
+              <div className="resena-top">
+                <div>
+                  <strong>{resena.nombre}</strong>
+                  {resena.fecha && (
+                    <small className="resena-fecha">{resena.fecha}</small>
+                  )}
+                </div>
+                <span className="resena-nota">★ {resena.puntuacion}/10</span>
+              </div>
+
               <p>{resena.comentario}</p>
-              <small>{resena.fecha}</small>
-              <br />
-              <button
-                type="button"
-                className="borrar"
-                aria-label={`Borrar la reseña de ${resena.nombre}`}
-                onClick={() => borrar(resena.id)}
-              >
-                Borrar
-              </button>
+
+              <div className="resena-acciones">
+                <button
+                  type="button"
+                  className="borrar"
+                  aria-label={`Borrar la reseña de ${resena.nombre}`}
+                  onClick={() => borrar(resena.id)}
+                >
+                  Borrar
+                </button>
+              </div>
             </li>
           ))}
         </ul>
       )}
 
-      <FormularioResena rutaId={rutaId} onCreada={agregar} />
+      <div className="resenas-form-contenedor">
+        <FormularioResena rutaId={rutaId} onCreada={agregar} />
+      </div>
     </section>
   );
 }
