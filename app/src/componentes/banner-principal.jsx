@@ -10,6 +10,7 @@
 // - La imagen se importa en vez de escribir la ruta como texto.
 // - Se agregó el Buscador debajo del texto.
 import Buscador from "./buscador.jsx";
+import { Link } from "react-router";
 const fotoConguillio = "img/parque-conguillio.jpg";
 
 export default function BannerPrincipal({ titulo, subtitulo }) {
@@ -19,9 +20,9 @@ export default function BannerPrincipal({ titulo, subtitulo }) {
         <h1 id="titulo-principal">{titulo}</h1>
         <p className="introduccion">{subtitulo}</p>
         <Buscador placeholder="Busca una ruta, actividad o comuna" />
-        <a className="boton" href="pages/actividades.html">
+        <Link className="boton" to="/rutas">
           Explorar actividades
-        </a>
+        </Link>
       </div>
       <img
         className="banner-imagen"
