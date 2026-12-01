@@ -4,6 +4,7 @@ import { API_URL } from "../api.js";
 import BannerPrincipal from "../componentes/banner-principal.jsx";
 import TarjetaRuta from "../componentes/tarjeta-ruta.jsx";
 import CalidadAire from "../componentes/CalidadAire.jsx";
+import Clima from "../componentes/Clima.jsx";
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -55,6 +56,8 @@ export default function Inicio() {
                 key={ruta.id}
                 id={ruta.id}
                 nombre={ruta.nombre}
+                imagen={ruta.imagen}
+                alt={ruta.alt}
                 distanciaKm={ruta.distanciaKm}
                 dificultad={ruta.dificultad}
                 accesible={ruta.accesible}
@@ -73,7 +76,8 @@ export default function Inicio() {
         </div>
       </section>
 
-      <CalidadAire />
-    </>
-  );
+            <Clima />
+            <CalidadAire />
+        </>
+    );
 }
