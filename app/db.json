@@ -111,6 +111,22 @@
       "comentario": "Las ofertas no estaban tan actualizadas.",
       "fecha": "13-11-2026",
       "puntuacion": 6
+    },
+    {
+      "actividadId": 1,
+      "nombre": "florinda",
+      "comentario": "Me encantaron los productos artesanales, son muy hermosos y, como decoración, encajan en cualquier lugar.",
+      "fecha": "01-12-2026",
+      "puntuacion": 10,
+      "id": 4
+    },
+    {
+      "actividadId": 1,
+      "nombre": "jirafales",
+      "comentario": "Hoy visité la feria con mi amada y pudimos apreciar de manera muy cómoda todos los artilugios y artesanías que ofrecían, quedamos muy encantados.",
+      "fecha": "01-12-2026",
+      "puntuacion": 10,
+      "id": 5
     }
   ]
 }
