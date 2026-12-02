@@ -1,52 +1,32 @@
 {
   "rutas": [
     {
-      "id": 1,
-      "nombre": "Feria Rain Mapu",
-      "distanciaKm": 2,
-      "dificultad": "baja",
-      "accesible": true,
-      "descripcion": "Sabores y productos locales en Teodoro Schmidt.",
-      "enlaceTexto": "Conocer emprendimientos",
-      "enlaceUrl": "#",
-      "imagen": "img/feria-rain-mapu.jpg",
-      "alt": "Productos a la venta en una feria local"
-    },
-    {
-      "id": 2,
-      "nombre": "Ofertas Populares",
-      "distanciaKm": 8,
-      "dificultad": "media",
-      "accesible": false,
-      "descripcion": "Revisa las ultimas ofertas del momento.",
-      "enlaceTexto": "Ver ofertas",
-      "enlaceUrl": "#",
-      "imagen": "img/ofertas.jpeg",
-      "alt": "Ofertas de emprendimientos locales"
-    },
-    {
       "id": 3,
       "nombre": "Río Toltén",
       "distanciaKm": 5,
       "dificultad": "baja",
       "accesible": true,
-      "descripcion": "Panoramas al aire libre con preparación y cuidado.",
+      "descripcion": "Pesca recreativa en el sector Pocoyán. Revisa la normativa de pesca vigente y usa chaleco salvavidas cerca del agua.",
       "enlaceTexto": "Ver ficha de ruta",
-      "enlaceUrl": "#",
+      "enlaceUrl": "/rutas/3",
       "imagen": "img/pesca-salmones.jpg",
-      "alt": "Dos personas pescando en el río Toltén"
+      "alt": "Dos personas pescando en el río Toltén",
+      "latitud": -39.0356,
+      "longitud": -73.0586
     },
     {
       "id": 4,
-      "nombre": "Parque Nacional Conguillío",
-      "distanciaKm": 5,
+      "nombre": "Sendero Sierra Nevada, Parque Nacional Conguillío",
+      "distanciaKm": 6,
       "dificultad": "media",
-      "accesible": true,
-      "descripcion": "Senderos entre araucarias, lagunas y vistas volcánicas.",
+      "accesible": false,
+      "descripcion": "Sube entre araucarias hasta un mirador con vista al lago Conguillío y al volcán Llaima (unos 6 km solo ida). Consulta el estado del sendero con CONAF.",
       "enlaceTexto": "Ver ficha de ruta",
       "enlaceUrl": "/rutas/4",
       "imagen": "img/parque-conguillio.jpg",
-      "alt": "Araucarias y paisaje volcánico en el Parque Nacional Conguillío"
+      "alt": "Araucarias y paisaje volcánico en el Parque Nacional Conguillío",
+      "latitud": -38.652,
+      "longitud": -71.638
     },
     {
       "id": 5,
@@ -58,25 +38,276 @@
       "enlaceTexto": "Ver ficha de ruta",
       "enlaceUrl": "/rutas/5",
       "imagen": "img/termas-conaripe.jpg",
-      "alt": "Termas rodeadas de vegetación en Coñaripe"
+      "alt": "Termas rodeadas de vegetación en Coñaripe",
+      "latitud": -39.591,
+      "longitud": -71.969
+    },
+    {
+      "id": 6,
+      "nombre": "Sendero Los Lagos, Parque Nacional Huerquehue",
+      "distanciaKm": 12,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Subida entre coigües y araucarias hasta los lagos Chico, Toro y Verde, cerca de Pucón (unos 12 km ida y vuelta).",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/6",
+      "latitud": -39.145,
+      "longitud": -71.715,
+      "imagen": "img/huerquehue-lago-toro.jpg",
+      "alt": "Lago Toro rodeado de bosque en el Parque Nacional Huerquehue",
+      "credito": {
+        "autor": "Falk2",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:J25_132_Lago_Toro.jpg"
+      }
+    },
+    {
+      "id": 7,
+      "nombre": "Cerro Ñielol, Temuco",
+      "distanciaKm": 2,
+      "dificultad": "baja",
+      "accesible": true,
+      "descripcion": "Monumento natural dentro de Temuco, con bosque nativo, copihues, miradores y senderos inclusivos para personas con movilidad reducida.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/7",
+      "latitud": -38.723,
+      "longitud": -72.587,
+      "imagen": "img/cerro-nielol.jpg",
+      "alt": "Sendero entre árboles en el Cerro Ñielol",
+      "credito": {
+        "autor": "Jorge Manriquez P.",
+        "licencia": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sendero_para_caminata_en_Cerro_%C3%91ielol_-_panoramio.jpg"
+      }
+    },
+    {
+      "id": 8,
+      "nombre": "Ojos del Caburgua, Pucón",
+      "distanciaKm": 1,
+      "dificultad": "baja",
+      "accesible": false,
+      "descripcion": "Caminata corta por el bosque hasta las pozas y cascadas de aguas turquesa.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/8",
+      "latitud": -39.201,
+      "longitud": -71.826,
+      "imagen": "img/ojos-del-caburgua.jpg",
+      "alt": "Cascada sobre una poza de agua turquesa en Ojos del Caburgua",
+      "credito": {
+        "autor": "Draceane",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ojos_del_Caburgua%2C_2019_%2802%29.jpg"
+      }
+    },
+    {
+      "id": 9,
+      "nombre": "Sendero Los Carpinteros, Parque Nacional Conguillío",
+      "distanciaKm": 5,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Bosque de araucarias, coigües y lengas hasta la Araucaria Madre, con unos 1.800 años. Parte desde la laguna Captrén.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/9",
+      "latitud": -38.645,
+      "longitud": -71.69,
+      "imagen": "img/araucaria-madre.jpg",
+      "alt": "Tronco de la Araucaria Madre visto desde abajo",
+      "credito": {
+        "autor": "O.gomez01",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Mother_of_the_Araucaria_Trees_%281800_years%29.jpg"
+      }
+    },
+    {
+      "id": 10,
+      "nombre": "Laguna Captrén, Parque Nacional Conguillío",
+      "distanciaKm": 2,
+      "dificultad": "baja",
+      "accesible": false,
+      "descripcion": "Caminata corta alrededor de la laguna, con troncos sumergidos de un antiguo bosque afectado por erupciones.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/10",
+      "latitud": -38.639,
+      "longitud": -71.704,
+      "imagen": "img/laguna-captren.jpg",
+      "alt": "Laguna Captrén con aguas verdes y patos",
+      "credito": {
+        "autor": "Jaimitop",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Laguna_Captr%C3%A9n.jpg"
+      }
+    },
+    {
+      "id": 11,
+      "nombre": "Sendero San Sebastián, Parque Nacional Huerquehue",
+      "distanciaKm": 14,
+      "dificultad": "alta",
+      "accesible": false,
+      "descripcion": "Ascenso exigente con vistas a los lagos y volcanes de la zona de Pucón (unos 14 km ida y vuelta).",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/11",
+      "latitud": -39.158,
+      "longitud": -71.73,
+      "imagen": "img/huerquehue-san-sebastian.jpg",
+      "alt": "Araucarias en un mirador del sendero al cerro San Sebastián",
+      "credito": {
+        "autor": "Rodolfo Andres Sanchez S.",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mirador%2C_sendero_cerro_San_Sebastian%2C_parque_Huerquehue.jpg"
+      }
+    },
+    {
+      "id": 12,
+      "nombre": "Santuario El Cañi, Pucón",
+      "distanciaKm": 12,
+      "dificultad": "alta",
+      "accesible": false,
+      "descripcion": "Reserva privada de araucarias con lagunas y un mirador a 1.550 m. Cupos diarios limitados: reserva antes de ir.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/12",
+      "latitud": -39.26,
+      "longitud": -71.705,
+      "imagen": "img/santuario-el-cani.jpg",
+      "alt": "Laguna Las Totoras rodeada de araucarias en el Santuario El Cañi",
+      "credito": {
+        "autor": "LRCLC",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Santuario_el_ca%C3%B1i_Chili%2C_laguna_las_totoras.jpg"
+      }
+    },
+    {
+      "id": 13,
+      "nombre": "Piedra del Águila, Parque Nacional Nahuelbuta",
+      "distanciaKm": 6,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Mirador sobre la cordillera de Nahuelbuta, cerca de Angol, con vista a la costa y a los volcanes en días despejados.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/13",
+      "latitud": -37.827,
+      "longitud": -73.035,
+      "imagen": "img/piedra-del-aguila.jpg",
+      "alt": "Araucarias en el mirador Piedra del Águila al atardecer",
+      "credito": {
+        "autor": "Gnzlndrs",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Araucarias_en_el_mirador_Piedra_del_%C3%81guila.jpg"
+      }
+    },
+    {
+      "id": 14,
+      "nombre": "Sendero Casa de Piedra, Parque Nacional Nahuelbuta",
+      "distanciaKm": 7,
+      "dificultad": "baja",
+      "accesible": false,
+      "descripcion": "Alternativa más suave que Piedra del Águila y apta para familias (unos 3,5 km solo ida).",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/14",
+      "latitud": -37.8,
+      "longitud": -72.98,
+      "imagen": "img/nahuelbuta.jpg",
+      "alt": "Bosque de araucarias en el Parque Nacional Nahuelbuta",
+      "credito": {
+        "autor": "m.sanhuezacelsi",
+        "licencia": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nahuelbuta_National_Park_-_Flickr_-_m.sanhuezacelsi.jpg"
+      }
+    },
+    {
+      "id": 15,
+      "nombre": "Salto Malleco, Parque Nacional Tolhuaca",
+      "distanciaKm": 2,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Sendero de unos 1,7 km hasta una caída de agua de casi 50 metros. Puede inundarse con lluvias entre mayo y julio.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/15",
+      "latitud": -38.215,
+      "longitud": -71.735,
+      "imagen": "img/salto-malleco.jpg",
+      "alt": "Salto Malleco cayendo por una quebrada rocosa",
+      "credito": {
+        "autor": "Yiyo Zamorano",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Salto_Malleco.jpg"
+      }
+    },
+    {
+      "id": 16,
+      "nombre": "Cráter Navidad, Volcán Lonquimay",
+      "distanciaKm": 5,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Caminata sobre arena volcánica y escoria hasta el cráter de la erupción de 1988, cerca de Malalcahuello. Abierta en verano.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/16",
+      "latitud": -38.365,
+      "longitud": -71.555,
+      "imagen": "img/crater-navidad.jpg",
+      "alt": "Letrero que indica el sendero al Cráter Navidad sobre arena volcánica",
+      "credito": {
+        "autor": "ManRay2025",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sendero_al_Cr%C3%A1ter_Navidad%2C_Malalcahuello%2C_Chile.jpg"
+      }
+    },
+    {
+      "id": 17,
+      "nombre": "Glaciar Pichillancahue, Parque Nacional Villarrica",
+      "distanciaKm": 7,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Sendero desde el sector de Coñaripe hasta el glaciar del volcán Villarrica. Revisa la alerta volcánica antes de ir.",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/17",
+      "latitud": -39.44,
+      "longitud": -71.895,
+      "imagen": "img/volcan-villarrica.jpg",
+      "alt": "Volcán Villarrica nevado",
+      "credito": {
+        "autor": "Natalia Reyes Escobar",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Villarrica_Parque_Nacional_Villarrica_12.jpg"
+      }
+    },
+    {
+      "id": 18,
+      "nombre": "Piedra Santa, Reserva Nacional Malalcahuello",
+      "distanciaKm": 16,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Recorrido entre araucarias y coigües en la Araucanía andina, cerca de Malalcahuello (unas 5 horas).",
+      "enlaceTexto": "Ver ficha de ruta",
+      "enlaceUrl": "/rutas/18",
+      "latitud": -38.43,
+      "longitud": -71.56,
+      "imagen": "img/piedra-santa.jpg",
+      "alt": "Volcán Lonquimay visto desde el sendero Piedra Santa",
+      "credito": {
+        "autor": "Yiyo Zamorano",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Lonquimay_desde_Sendero_Piedra_Santa.jpg"
+      }
     }
   ],
   "emprendimientos": [
     {
       "id": 1,
       "titulo": "Feria Rain Mapu",
-      "descripcion": "Sabores y productos locales en Teodoro Schmidt.",
+      "descripcion": "Feria de productos locales y preparaciones tradicionales en Teodoro Schmidt. Consulta los días y horarios antes de visitar.",
       "etiqueta": "Gastronomía",
       "imagen": "img/feria-rain-mapu.jpg",
-      "rutaAsociadaId": 1
+      "latitud": -38.999,
+      "longitud": -73.091
     },
     {
       "id": 2,
       "titulo": "Mercado Modelo",
-      "descripcion": "Un espacio para conocer productos, artesanía y sabores de la región.",
+      "descripcion": "Un espacio para conocer productos, artesanía y sabores de la región. Ubicación: Temuco.",
       "etiqueta": "Comercio local",
       "imagen": "img/mercado-modelo.jpg",
-      "rutaAsociadaId": 2
+      "latitud": -38.739,
+      "longitud": -72.595
     },
     {
       "id": 3,
@@ -84,7 +315,73 @@
       "descripcion": "Infórmate en los puntos turísticos locales antes de recorrer la comuna.",
       "etiqueta": "Turismo local",
       "imagen": "img/centro-villarrica.jpg",
-      "rutaAsociadaId": 3
+      "latitud": -39.282,
+      "longitud": -72.229
+    },
+    {
+      "id": 4,
+      "titulo": "Feria Pinto",
+      "descripcion": "Feria tradicional de Temuco con productos del campo, artesanía y cocinerías.",
+      "etiqueta": "Comercio local",
+      "imagen": "img/feria-pinto.jpg",
+      "latitud": -38.733,
+      "longitud": -72.58
+    }
+  ],
+  "ofertas": [
+    {
+      "id": 1,
+      "titulo": "Tour de aventura",
+      "descripcion": "Algunos operadores locales ofrecen descuentos de temporada para actividades guiadas. Consulta disponibilidad, duración y requisitos de seguridad antes de contratar.",
+      "etiqueta": "Aventura",
+      "enlaceTexto": "Consultar en Sernatur",
+      "enlaceUrl": "https://www.sernatur.cl/",
+      "imagen": "img/descenso-rio-tolten.jpg",
+      "alt": "Descenso en balsa por el río Toltén"
+    },
+    {
+      "id": 2,
+      "titulo": "Hospedaje en cabañas",
+      "descripcion": "Pregunta por beneficios para estadías de varias noches y por las condiciones de cancelación. Prefiere alojamientos que informen claramente sus servicios.",
+      "etiqueta": "Alojamiento",
+      "imagen": "img/cabana-bosque.jpg",
+      "alt": "Cabaña de madera rodeada de bosque en el sur de Chile",
+      "credito": {
+        "autor": "Falk2",
+        "licencia": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:J28_036_caba%C3%B1a_Huilo_Huilo.jpg"
+      }
+    },
+    {
+      "id": 3,
+      "titulo": "Gastronomía local",
+      "descripcion": "Revisa la oferta de cocinerías y ferias de la zona. Los horarios y productos pueden variar según la fecha y el clima.",
+      "etiqueta": "Gastronomía",
+      "enlaceTexto": "Ver emprendimientos",
+      "enlaceUrl": "/emprendimientos",
+      "imagen": "img/feria-pinto.jpg",
+      "alt": "Puestos de frutas y verduras en la Feria Pinto de Temuco"
+    },
+    {
+      "id": 4,
+      "titulo": "Arriendo de kayak y bicicletas",
+      "descripcion": "En Pucón y Villarrica hay arriendos por hora o por día. Pregunta por tarifas para grupos y exige chaleco salvavidas en el lago.",
+      "etiqueta": "Aventura",
+      "imagen": "img/kayak-lago-villarrica.jpg",
+      "alt": "Persona remando en kayak en el lago Villarrica",
+      "credito": {
+        "autor": "Marco Antonio Correa Flores",
+        "licencia": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Navegando_en_Kayak_en_Lago_Villarrica.jpg"
+      }
+    },
+    {
+      "id": 5,
+      "titulo": "Paquetes de termas",
+      "descripcion": "Varias termas de la zona ofrecen precios especiales en días de semana o fuera de temporada. Confirma horarios y reserva con anticipación.",
+      "etiqueta": "Bienestar",
+      "imagen": "img/termas-conaripe.jpg",
+      "alt": "Termas rodeadas de vegetación en Coñaripe"
     }
   ],
   "resenas": [
@@ -95,38 +392,6 @@
       "comentario": "La ruta está muy buena",
       "fecha": "11-11-2026",
       "puntuacion": 10
-    },
-    {
-      "id": 2,
-      "actividadId": 1,
-      "nombre": "rondamon",
-      "comentario": "Muy buenos productos y buena atención.",
-      "fecha": "12-11-2026",
-      "puntuacion": 9
-    },
-    {
-      "id": 3,
-      "actividadId": 2,
-      "nombre": "pedro",
-      "comentario": "Las ofertas no estaban tan actualizadas.",
-      "fecha": "13-11-2026",
-      "puntuacion": 6
-    },
-    {
-      "actividadId": 1,
-      "nombre": "florinda",
-      "comentario": "Me encantaron los productos artesanales, son muy hermosos y, como decoración, encajan en cualquier lugar.",
-      "fecha": "01-12-2026",
-      "puntuacion": 10,
-      "id": 4
-    },
-    {
-      "actividadId": 1,
-      "nombre": "jirafales",
-      "comentario": "Hoy visité la feria con mi amada y pudimos apreciar de manera muy cómoda todos los artilugios y artesanías que ofrecían, quedamos muy encantados.",
-      "fecha": "01-12-2026",
-      "puntuacion": 10,
-      "id": 5
     }
   ]
 }

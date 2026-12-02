@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import Resenas from "../componentes/Resenas.jsx";
+import Clima from "../componentes/Clima.jsx";
+import CalidadAire from "../componentes/CalidadAire.jsx";
+import EmprendimientosCerca from "../componentes/EmprendimientosCerca.jsx";
 import { API_URL } from "../api.js";
 
 export default function DetalleRuta() {
@@ -81,7 +84,7 @@ export default function DetalleRuta() {
                 dificultad {ruta.dificultad}
               </span>
             </div>
-            <p className="sello">
+            <p className={ruta.accesible ? "sello" : "sello no-accesible"}>
               {ruta.accesible
                 ? "Accesible"
                 : "No accesible para movilidad reducida"}
@@ -93,6 +96,15 @@ export default function DetalleRuta() {
           </div>
         </article>
       </section>
+
+      {/* Clima y aire del lugar de la ruta (solo si tiene coordenadas) */}
+      {ruta.latitud != null && ruta.longitud != null && (
+        <>
+          <Clima latitud={ruta.latitud} longitud={ruta.longitud} lugar={ruta.nombre} />
+          <CalidadAire latitud={ruta.latitud} longitud={ruta.longitud} lugar={ruta.nombre} />
+          <EmprendimientosCerca latitud={ruta.latitud} longitud={ruta.longitud} />
+        </>
+      )}
 
       <Resenas rutaId={ruta.id} />
     </>

@@ -1,4 +1,6 @@
 import { Link, NavLink } from "react-router";
+import BotonTema from "./BotonTema.jsx";
+
 
 const enlaces = [
   { texto: "Inicio", ruta: "/" },
@@ -25,6 +27,7 @@ export default function Encabezado() {
             {enlace.texto}
           </NavLink>
         ))}
+        <BotonTema />
       </nav>
     </header>
   );

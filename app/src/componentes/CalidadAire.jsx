@@ -1,13 +1,16 @@
 // Taller semana 13 · API pública externa (Open-Meteo, calidad del aire)
 import { useEffect, useState } from "react";
 
-// Coordenadas de Temuco (las mismas por defecto del widget de la semana 9).
 // La URL es completa y vive aquí: no usa API_URL, que es de la API propia.
-const URL_CALIDAD_AIRE =
-  "https://air-quality-api.open-meteo.com/v1/air-quality" +
-  "?latitude=-38.74&longitude=-72.60" +
-  "&current=pm2_5,pm10,uv_index" +
-  "&timezone=America/Santiago";
+// Se arma con las coordenadas que recibe el componente (por defecto, Temuco).
+function urlCalidadAire(latitud, longitud) {
+  return (
+    "https://air-quality-api.open-meteo.com/v1/air-quality" +
+    `?latitude=${latitud}&longitude=${longitud}` +
+    "&current=pm2_5,pm10,uv_index" +
+    "&timezone=America/Santiago"
+  );
+}
 
 // Nivel de PM 2,5 según los rangos de la norma chilena (promedio diario, µg/m³).
 function describirAire(pm25) {
@@ -32,34 +35,49 @@ function avisoAireLibre(pm25, uv) {
   return "Buen día para hacer actividades al aire libre.";
 }
 
-export default function CalidadAire() {
+export default function CalidadAire({
+  latitud = -38.74,
+  longitud = -72.6,
+  lugar = "Temuco",
+}) {
   const [aire, setAire] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Si se cambia de ruta antes de que llegue la respuesta, se ignora la vieja
+    let vigente = true;
+    setCargando(true);
+    setError("");
+    setAire(null);
+
     async function cargarCalidadAire() {
       try {
-        const respuesta = await fetch(URL_CALIDAD_AIRE);
+        const respuesta = await fetch(urlCalidadAire(latitud, longitud));
         if (!respuesta.ok) {
           throw new Error(`Open-Meteo respondió ${respuesta.status}`);
         }
         const datos = await respuesta.json();
-        setAire(datos.current);
+        if (vigente) setAire(datos.current);
       } catch {
-        setError("No pudimos cargar la calidad del aire. Revisa tu conexión.");
+        if (vigente) {
+          setError("No pudimos cargar la calidad del aire. Revisa tu conexión.");
+        }
       } finally {
-        setCargando(false);
+        if (vigente) setCargando(false);
       }
     }
     cargarCalidadAire();
-  }, []);
+    return () => {
+      vigente = false;
+    };
+  }, [latitud, longitud]);
 
   // Sin "if (error) return …": el error se muestra dentro de la sección
   // y el resto de la página sigue funcionando.
   return (
     <section className="lista calidad-aire" aria-labelledby="titulo-calidad-aire">
-      <h2 id="titulo-calidad-aire">Calidad del aire en Temuco</h2>
+      <h2 id="titulo-calidad-aire">Calidad del aire en {lugar}</h2>
       {cargando && (
         <p className="estado" role="status">
           Cargando calidad del aire…
