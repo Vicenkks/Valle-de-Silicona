@@ -4,6 +4,8 @@ import { API_URL } from "../api.js";
 import BannerPrincipal from "../componentes/banner-principal.jsx";
 import TarjetaRuta from "../componentes/tarjeta-ruta.jsx";
 import MapaRutas from "../componentes/MapaRutas.jsx";
+import Clima from "../componentes/Clima.jsx";
+import CalidadAire from "../componentes/CalidadAire.jsx";
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -110,6 +112,10 @@ export default function Inicio() {
         </div>
       </section>
 
+      {/* APIs externas con las coordenadas de Temuco (valor por defecto).
+          No dependen de la API propia, así que también funcionan publicadas. */}
+      <Clima />
+      <CalidadAire />
         </>
     );
 }
