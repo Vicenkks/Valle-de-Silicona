@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 
-const URL_CLIMA =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=-38.74&longitude=-72.60" +
-    "&current=temperature_2m,wind_speed_10m,weather_code" +
-    "&timezone=America/Santiago";
+// La URL se arma con las coordenadas que recibe el componente.
+// Si no recibe ninguna, usa Temuco.
+function urlClima(latitud, longitud) {
+    return (
+        "https://api.open-meteo.com/v1/forecast" +
+        `?latitude=${latitud}&longitude=${longitud}` +
+        "&current=temperature_2m,wind_speed_10m,weather_code" +
+        "&timezone=America/Santiago"
+    );
+}
 
 function describirCielo(codigo) {
     switch (codigo) {
@@ -54,38 +59,52 @@ function describirCielo(codigo) {
     }
 }
 
-export default function Clima() {
+export default function Clima({
+    latitud = -38.74,
+    longitud = -72.6,
+    lugar = "Temuco",
+}) {
     const [clima, setClima] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
+        // Si la persona cambia de ruta antes de que llegue la respuesta,
+        // se ignora la respuesta vieja para no mostrar el clima equivocado.
+        let vigente = true;
+        setCargando(true);
+        setError("");
+        setClima(null);
+
         async function cargarClima() {
             try {
-                const respuesta = await fetch(URL_CLIMA);
+                const respuesta = await fetch(urlClima(latitud, longitud));
 
                 if (!respuesta.ok) {
                     throw new Error("La API respondió con error");
                 }
 
                 const datos = await respuesta.json();
-                setClima(datos.current);
+                if (vigente) setClima(datos.current);
             } catch {
-                setError("No pudimos cargar el clima. Revisa tu conexión.");
+                if (vigente) setError("No pudimos cargar el clima. Revisa tu conexión.");
             } finally {
-                setCargando(false);
+                if (vigente) setCargando(false);
             }
         }
 
         cargarClima();
-    }, []);
+        return () => {
+            vigente = false;
+        };
+    }, [latitud, longitud]);
 
     return (
         <section
             className="lista calidad-aire"
             aria-labelledby="titulo-clima"
         >
-            <h2 id="titulo-clima">Clima actual en Temuco</h2>
+            <h2 id="titulo-clima">Clima actual en {lugar}</h2>
 
             {cargando && (
                 <p className="estado" role="status">

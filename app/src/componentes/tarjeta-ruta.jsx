@@ -26,7 +26,13 @@ export default function TarjetaRuta({
           <span>·</span>
           <span className={`chip ${dificultad}`}>dificultad {dificultad}</span>
         </div>
-        {accesible && <span className="sello">Accesible</span>}
+        {accesible ? (
+          <span className="sello">Accesible</span>
+        ) : (
+          <span className="sello no-accesible">
+            No accesible para movilidad reducida
+          </span>
+        )}
         <br />
         {esInterno ? (
           <Link to={destino} className="boton">

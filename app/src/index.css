@@ -354,9 +354,14 @@ main {
   margin-bottom: 14px;
 }
 
-.sello::before {
-  content: "♿";
-  font-size: 13px;
+/* .cuerpo .sello gana a ".cuerpo p" en la página de detalle */
+.cuerpo .sello {
+  color: #2b5b84;
+}
+
+.sello.no-accesible,
+.cuerpo .sello.no-accesible {
+  color: #8a5a00;
 }
 
 .boton {
@@ -530,6 +535,14 @@ main {
   background: #1f7a4a;
   color: #ffffff;
   box-shadow: 0 3px 8px rgba(31, 122, 74, 0.2);
+}
+
+/* Nota en letra pequeña, separada de las tarjetas (Ofertas, emprendimientos cercanos) */
+.nota {
+  margin-top: 28px;
+  font-size: 14px;
+  color: #4a5c50;
+  max-width: 68ch;
 }
 
 .fila-rutas {
@@ -1025,4 +1038,243 @@ main {
     font-size: 13px;
     padding: 6px 12px;
   }
+}
+
+/* ===== Modo oscuro ===== */
+.boton-tema {
+  padding: 0.4rem 0.8rem;
+  border: 2px solid #1f7a4a;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+body.tema-oscuro {
+  color: #e6efe9;
+  background-color: #1c1c1c;
+}
+
+body.tema-oscuro .encabezado {
+  background: rgba(31, 40, 34, 0.96);
+}
+
+body.tema-oscuro .logo,
+body.tema-oscuro .banner h2,
+body.tema-oscuro .lista > h2,
+body.tema-oscuro .cuerpo h3 {
+  color: #e6efe9;
+}
+
+body.tema-oscuro .menu a,
+body.tema-oscuro .banner p,
+body.tema-oscuro .cuerpo p,
+body.tema-oscuro .meta {
+  color: #b8c7bd;
+}
+
+body.tema-oscuro .banner {
+  background: linear-gradient(135deg, #1a2a20 0%, #121a15 100%);
+}
+
+body.tema-oscuro .tarjeta {
+  background: #1c2620;
+}
+
+body.tema-oscuro .encabezado-rutas h2,
+body.tema-oscuro .resenas h3,
+body.tema-oscuro .resena-top strong {
+  color: #e6efe9;
+}
+
+body.tema-oscuro .subtitulo-rutas,
+body.tema-oscuro .subtitulo-emprendimientos,
+body.tema-oscuro .descripcion-emprendimiento,
+body.tema-oscuro .nota,
+body.tema-oscuro .resena p,
+body.tema-oscuro .formulario label,
+body.tema-oscuro .resenas form label,
+body.tema-oscuro .calidad-aire .fuente {
+  color: #b8c7bd;
+}
+
+/* Enlaces y botones verdes: un verde más claro para que se lea sobre fondo oscuro */
+body.tema-oscuro .boton,
+body.tema-oscuro .boton-filtro,
+body.tema-oscuro .calidad-aire a {
+  color: #7fd6a3;
+  border-color: #7fd6a3;
+}
+
+body.tema-oscuro .boton:hover,
+body.tema-oscuro .boton-filtro:hover,
+body.tema-oscuro .boton-filtro.activo {
+  background: #7fd6a3;
+  color: #121a15;
+}
+
+body.tema-oscuro .boton-filtro {
+  background: transparent;
+}
+
+/* Secciones y cajas que tenían fondo blanco o verde muy claro */
+body.tema-oscuro .calidad-aire,
+body.tema-oscuro .lista.resenas,
+body.tema-oscuro .resena,
+body.tema-oscuro .formulario,
+body.tema-oscuro .resenas form {
+  background: #1c2620;
+  border-color: #2e3d33;
+}
+
+body.tema-oscuro .banner .buscador input,
+body.tema-oscuro .formulario input,
+body.tema-oscuro .formulario select,
+body.tema-oscuro .formulario textarea,
+body.tema-oscuro .resenas form input,
+body.tema-oscuro .resenas form select,
+body.tema-oscuro .resenas form textarea {
+  background: #121a15;
+  color: #e6efe9;
+  border-color: #3d5045;
+}
+
+body.tema-oscuro .borrar {
+  background: transparent;
+  color: #ff8a7a;
+  border-color: #ff8a7a;
+}
+
+body.tema-oscuro .borrar:hover {
+  background: #ff8a7a;
+  color: #121a15;
+}
+
+body.tema-oscuro .sello,
+body.tema-oscuro .cuerpo .sello {
+  color: #8cc4f0;
+}
+
+body.tema-oscuro .sello.no-accesible,
+body.tema-oscuro .cuerpo .sello.no-accesible {
+  color: #f0c36b;
+}
+
+/* La regla original usa !important, así que aquí también hace falta */
+body.tema-oscuro .descripcion-emprendimiento {
+  color: #b8c7bd !important;
+}
+
+body.tema-oscuro .emprendimiento p {
+  color: #7fd6a3;
+}
+
+/* Bordes: en modo claro son gris muy claro y en negro se ven como líneas blancas */
+body.tema-oscuro .encabezado,
+body.tema-oscuro .banner,
+body.tema-oscuro .tarjeta,
+body.tema-oscuro .tarjeta:hover,
+body.tema-oscuro .tarjeta.detalle:hover,
+body.tema-oscuro .tarjeta.detalle .meta,
+body.tema-oscuro .emprendimiento,
+body.tema-oscuro .emprendimiento:hover,
+body.tema-oscuro .mensaje-vacio,
+body.tema-oscuro .lista.resenas,
+body.tema-oscuro .resenas-encabezado,
+body.tema-oscuro .resena,
+body.tema-oscuro .resenas form,
+body.tema-oscuro .clima,
+body.tema-oscuro .calidad-aire {
+  border-color: #2e3d33;
+}
+
+/* ===== Mapa de rutas (OpenStreetMap + Leaflet) ===== */
+.mapa-rutas {
+  height: 420px;
+  border: 1px solid #e1e8e2;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 0; /* para que el mapa no tape el encabezado al hacer scroll */
+}
+
+.punto-mapa {
+  background: #1f7a4a;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.punto-mapa:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 2px;
+}
+
+.globo-mapa strong {
+  display: block;
+  font-size: 14px;
+  color: #133c24;
+}
+
+.globo-mapa p {
+  margin: 4px 0 8px !important;
+  color: #4a5c50;
+}
+
+.globo-mapa .enlace-globo {
+  font-weight: 700;
+  color: #1f7a4a;
+}
+
+body.tema-oscuro .mapa-rutas {
+  border-color: #2e3d33;
+}
+
+@media (max-width: 820px) {
+  .mapa-rutas {
+    height: 320px;
+  }
+}
+
+/* Mapa en modo oscuro: el mapa oscuro lo pone MapaRutas.jsx;
+   aquí solo el fondo mientras cargan las imágenes */
+body.tema-oscuro .mapa-rutas {
+  background: #262626;
+}
+
+body.tema-oscuro .leaflet-popup-content-wrapper,
+body.tema-oscuro .leaflet-popup-tip {
+  background: #1c2620;
+  color: #e6efe9;
+}
+
+body.tema-oscuro .globo-mapa strong {
+  color: #e6efe9;
+}
+
+body.tema-oscuro .globo-mapa p {
+  color: #b8c7bd;
+}
+
+body.tema-oscuro .globo-mapa .enlace-globo {
+  color: #7fd6a3;
+}
+
+body.tema-oscuro .leaflet-popup-close-button {
+  color: #b8c7bd !important;
+}
+
+body.tema-oscuro .leaflet-bar a {
+  background: #1c2620;
+  color: #e6efe9;
+  border-bottom-color: #2e3d33;
+}
+
+body.tema-oscuro .leaflet-control-attribution {
+  background: rgba(28, 38, 32, 0.85) !important;
+  color: #b8c7bd;
+}
+
+body.tema-oscuro .leaflet-control-attribution a {
+  color: #7fd6a3;
 }

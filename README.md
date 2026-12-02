@@ -98,8 +98,8 @@ localmente con ambos servidores encendidos.
 
 ## Estado del proyecto
 
-- Sprint actual: Sprint 4
-- Última actualización: 26 de noviembre de 2026
+- Sprint actual: Sprint 3
+- Última actualización: 1 de diciembre de 2026
 
 ## Tablero Kanban
 

@@ -3,8 +3,7 @@ import { Link } from "react-router";
 import { API_URL } from "../api.js";
 import BannerPrincipal from "../componentes/banner-principal.jsx";
 import TarjetaRuta from "../componentes/tarjeta-ruta.jsx";
-import CalidadAire from "../componentes/CalidadAire.jsx";
-import Clima from "../componentes/Clima.jsx";
+import MapaRutas from "../componentes/MapaRutas.jsx";
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -76,8 +75,41 @@ export default function Inicio() {
         </div>
       </section>
 
-            <Clima />
-            <CalidadAire />
+      <section className="lista" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa">Mapa de rutas</h2>
+        <p className="subtitulo-emprendimientos">
+          Haz clic en un punto para ver el nombre de la ruta y entrar a su ficha.
+        </p>
+        {/* El mapa usa las mismas rutas que ya se cargaron arriba */}
+        {!cargando && !error && <MapaRutas rutas={rutas} />}
+      </section>
+
+      <section className="lista" aria-labelledby="titulo-explora">
+        <h2 id="titulo-explora">Ofertas y emprendimientos</h2>
+        <div className="fila">
+          <article className="tarjeta">
+            <img src="img/ofertas.jpeg" alt="Ofertas de emprendimientos locales" />
+            <div className="cuerpo">
+              <h3>Ofertas populares</h3>
+              <p>Revisa las ofertas del momento en tours, hospedaje y gastronomía.</p>
+              <Link to="/ofertas" className="boton">
+                Ver ofertas
+              </Link>
+            </div>
+          </article>
+          <article className="tarjeta">
+            <img src="img/feria-rain-mapu.jpg" alt="Productos a la venta en una feria local" />
+            <div className="cuerpo">
+              <h3>Emprendimientos locales</h3>
+              <p>Ferias, mercados y servicios de La Araucanía, como la Feria Rain Mapu.</p>
+              <Link to="/emprendimientos" className="boton">
+                Conocer emprendimientos
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
         </>
     );
 }
