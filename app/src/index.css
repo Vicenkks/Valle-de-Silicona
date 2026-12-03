@@ -929,6 +929,11 @@ main {
   text-decoration: underline;
 }
 
+.pie .contacto-pie a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* ---------- Responsive (Tablets y Móviles) ---------- */
 @media (max-width: 820px) {
   .encabezado {

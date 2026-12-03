@@ -7,15 +7,19 @@ export default function PiePagina() {
         <ul className="enlaces-pie">
           <li>
             <a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">
-              CONAF <span className="sr-only"></span>
+              CONAF <span className="sr-only">(se abre en una pestaña nueva)</span>
             </a>
           </li>
           <li>
             <a href="https://www.sernatur.cl/" target="_blank" rel="noopener noreferrer">
-              Sernatur <span className="sr-only"></span>
+              Sernatur <span className="sr-only">(se abre en una pestaña nueva)</span>
             </a>
           </li>
         </ul>
+        <p className="contacto-pie">
+          ¿Tienes dudas o necesitas ayuda? Escríbenos a{' '}
+          <a href="mailto:contacto@ecorutas.cl">contacto@ecorutas.cl</a>
+        </p>
         <p className="copy">© 2026 EcoRutas</p>
       </div>
     </footer>
