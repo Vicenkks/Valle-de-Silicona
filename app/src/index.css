@@ -1503,3 +1503,26 @@ body.tema-oscuro .banner::after {
   align-items: center;
   gap: 6px;
 }
+
+/* Texto "Resultados para…" y botón para limpiar la búsqueda (vista Rutas) */
+.resultados-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 20px;
+}
+
+.resultados-busqueda p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Un <button> no hereda la fuente ni el cursor como un enlace */
+.boton-limpiar {
+  margin-top: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
