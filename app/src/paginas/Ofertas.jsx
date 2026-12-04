@@ -47,7 +47,7 @@ export default function Ofertas() {
         <div className="fila fila-rutas">
           {ofertas.map((oferta) => (
             <article className="tarjeta" key={oferta.id}>
-              {oferta.imagen && <img src={oferta.imagen} alt={oferta.alt} />}
+              {oferta.imagen && <img src={oferta.imagen} alt={oferta.alt} loading="lazy" />}
               <div className="cuerpo">
                 <h3>{oferta.titulo}</h3>
                 <p className="descripcion-emprendimiento">{oferta.descripcion}</p>

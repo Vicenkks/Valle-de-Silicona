@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Link } from "react-router";
-import { API_URL } from "../api.js";
+import { API_URL, EN_PUBLICACION } from "../api.js";
 import BannerPrincipal from "../componentes/banner-principal.jsx";
 import TarjetaRuta from "../componentes/tarjeta-ruta.jsx";
-import MapaRutas from "../componentes/MapaRutas.jsx";
 import Clima from "../componentes/Clima.jsx";
 import CalidadAire from "../componentes/CalidadAire.jsx";
+
+// El mapa (Leaflet) pesa bastante: se descarga aparte, solo cuando se va a mostrar,
+// para que la página de inicio aparezca antes.
+const MapaRutas = lazy(() => import("../componentes/MapaRutas.jsx"));
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -40,10 +43,21 @@ export default function Inicio() {
 
       <section className="lista">
         <h2>Rutas destacadas</h2>
+        {/* Mientras cargan, se dejan 3 tarjetas vacías del mismo alto que las
+            reales: así el resto de la página no salta cuando llegan los datos.
+            En la versión publicada la API propia no responde, por eso ahí solo
+            se muestra el texto (que luego cambia por el mensaje de error). */}
         {cargando && (
-          <p className="estado" role="status">
+          <p className={EN_PUBLICACION ? "estado" : "sr-only"} role="status">
             Cargando rutas...
           </p>
+        )}
+        {cargando && !EN_PUBLICACION && (
+          <div className="fila" aria-hidden="true">
+            <div className="tarjeta tarjeta-cargando" />
+            <div className="tarjeta tarjeta-cargando" />
+            <div className="tarjeta tarjeta-cargando" />
+          </div>
         )}
         {error && (
           <p className="estado error" role="alert">
@@ -83,14 +97,21 @@ export default function Inicio() {
           Haz clic en un punto para ver el nombre de la ruta y entrar a su ficha.
         </p>
         {/* El mapa usa las mismas rutas que ya se cargaron arriba */}
-        {!cargando && !error && <MapaRutas rutas={rutas} />}
+        {cargando && !EN_PUBLICACION && (
+          <div className="mapa-rutas" aria-hidden="true" />
+        )}
+        {!cargando && !error && (
+          <Suspense fallback={<div className="mapa-rutas" />}>
+            <MapaRutas rutas={rutas} />
+          </Suspense>
+        )}
       </section>
 
       <section className="lista" aria-labelledby="titulo-explora">
         <h2 id="titulo-explora">Ofertas y emprendimientos</h2>
         <div className="fila">
           <article className="tarjeta">
-            <img src="img/ofertas.jpeg" alt="Ofertas de emprendimientos locales" />
+            <img src="img/ofertas.jpeg" alt="Ofertas de emprendimientos locales" loading="lazy" />
             <div className="cuerpo">
               <h3>Ofertas populares</h3>
               <p>Revisa las ofertas del momento en tours, hospedaje y gastronomía.</p>
@@ -100,7 +121,7 @@ export default function Inicio() {
             </div>
           </article>
           <article className="tarjeta">
-            <img src="img/feria-rain-mapu.jpg" alt="Productos a la venta en una feria local" />
+            <img src="img/feria-rain-mapu.jpg" alt="Productos a la venta en una feria local" loading="lazy" />
             <div className="cuerpo">
               <h3>Emprendimientos locales</h3>
               <p>Ferias, mercados y servicios de La Araucanía, como la Feria Rain Mapu.</p>

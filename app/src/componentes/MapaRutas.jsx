@@ -89,7 +89,7 @@ export default function MapaRutas({ rutas }) {
 
     conUbicacion.forEach((ruta) => {
       L.marker([ruta.latitud, ruta.longitud], {
-        icon: L.divIcon({ className: "punto-mapa", iconSize: [18, 18] }),
+        icon: L.divIcon({ className: "punto-mapa", iconSize: [24, 24] }), // 24 px: tamaño mínimo para tocar con el dedo
         title: ruta.nombre, // se lee al pasar el mouse y con lector de pantalla
         alt: ruta.nombre,
         keyboard: true, // se puede llegar con Tab y abrir con Enter

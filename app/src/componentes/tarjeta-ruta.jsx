@@ -17,7 +17,7 @@ export default function TarjetaRuta({
 
   return (
     <article className="tarjeta">
-      {imagen && <img src={imagen} alt={alt} />}
+      {imagen && <img src={imagen} alt={alt} loading="lazy" />}
       <div className="cuerpo">
         <h3>{nombre}</h3>
         <p>{descripcion}</p>

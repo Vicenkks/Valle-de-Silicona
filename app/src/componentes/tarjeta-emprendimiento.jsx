@@ -10,6 +10,7 @@ export default function TarjetaEmprendimiento({
         <img
           src={imagen}
           alt={alt || titulo || ""}
+          loading="lazy"
         />
       )}
       <div className="cuerpo">
