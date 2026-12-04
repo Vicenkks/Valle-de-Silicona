@@ -125,12 +125,12 @@ export default function Rutas() {
             </div>
 
             {busqueda && (
-                <div>
+                <div className="resultados-busqueda">
                     <p>Resultados para: "{busqueda}"</p>
 
                     <button
                         type="button"
-                        className="boton"
+                        className="boton boton-limpiar"
                         onClick={() => setParametros({})}
                     >
                         Limpiar búsqueda
