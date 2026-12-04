@@ -6,6 +6,12 @@ import CalidadAire from "../componentes/CalidadAire.jsx";
 import EmprendimientosCerca from "../componentes/EmprendimientosCerca.jsx";
 import { API_URL } from "../api.js";
 
+// Indicaciones para llegar al punto de la ruta desde donde esté la persona.
+// Es un enlace público de Google Maps: no necesita clave.
+function urlComoLlegar(latitud, longitud) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${latitud},${longitud}`;
+}
+
 export default function DetalleRuta() {
   const { id } = useParams();
   const [ruta, setRuta] = useState(null);
@@ -89,10 +95,22 @@ export default function DetalleRuta() {
                 ? "Accesible"
                 : "No accesible para movilidad reducida"}
             </p>
-            <br />
-            <Link to="/rutas" className="boton">
-              ← Volver a las rutas
-            </Link>
+            <div className="acciones-ruta">
+              <Link to="/rutas" className="boton">
+                ← Volver a las rutas
+              </Link>
+              {ruta.latitud != null && ruta.longitud != null && (
+                <a
+                  href={urlComoLlegar(ruta.latitud, ruta.longitud)}
+                  className="boton"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cómo llegar
+                  <span className="sr-only"> (abre Google Maps en una pestaña nueva)</span>
+                </a>
+              )}
+            </div>
           </div>
         </article>
       </section>
