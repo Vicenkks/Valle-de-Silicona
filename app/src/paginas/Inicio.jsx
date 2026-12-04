@@ -90,7 +90,7 @@ export default function Inicio() {
         <h2 id="titulo-explora">Ofertas y emprendimientos</h2>
         <div className="fila">
           <article className="tarjeta">
-            <img src="img/ofertas.jpeg" alt="Ofertas de emprendimientos locales" />
+            <img src="img/ofertas.jpeg" alt="Ofertas de emprendimientos locales" loading="lazy" />
             <div className="cuerpo">
               <h3>Ofertas populares</h3>
               <p>Revisa las ofertas del momento en tours, hospedaje y gastronomía.</p>
@@ -100,7 +100,7 @@ export default function Inicio() {
             </div>
           </article>
           <article className="tarjeta">
-            <img src="img/feria-rain-mapu.jpg" alt="Productos a la venta en una feria local" />
+            <img src="img/feria-rain-mapu.jpg" alt="Productos a la venta en una feria local" loading="lazy" />
             <div className="cuerpo">
               <h3>Emprendimientos locales</h3>
               <p>Ferias, mercados y servicios de La Araucanía, como la Feria Rain Mapu.</p>

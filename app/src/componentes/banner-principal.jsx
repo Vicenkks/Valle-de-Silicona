@@ -28,6 +28,7 @@ export default function BannerPrincipal({ titulo, subtitulo }) {
         className="banner-imagen"
         src={fotoConguillio}
         alt="Paisaje del Parque Nacional Conguillío"
+        fetchPriority="high"
       />
     </section>
   );
