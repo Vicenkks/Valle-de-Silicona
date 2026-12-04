@@ -78,7 +78,7 @@ export default function EmprendimientosCerca({ latitud, longitud }) {
           {cercanos.map((item) => (
             <article className="tarjeta" key={item.id}>
               {item.imagen && (
-                <img src={item.imagen} alt={`Imagen de ${item.titulo}`} />
+                <img src={item.imagen} alt={item.alt || item.titulo} />
               )}
               <div className="cuerpo">
                 <h3>{item.titulo}</h3>

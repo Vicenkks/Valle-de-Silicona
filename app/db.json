@@ -307,7 +307,7 @@
       "descripcion": "Un espacio para conocer productos, artesanía y sabores de la región. Ubicación: Temuco.",
       "etiqueta": "Comercio local",
       "imagen": "img/mercado-modelo.jpg",
-      "alt":"Fachada exterior del Centro Mercado Modelo de Temuco con techo abovedado, banderas chilenas y locales comerciales en la entrada",
+      "alt": "Fachada exterior del Centro Mercado Modelo de Temuco con techo abovedado, banderas chilenas y locales comerciales en la entrada",
       "latitud": -38.739,
       "longitud": -72.595
     },
@@ -317,7 +317,7 @@
       "descripcion": "Infórmate en los puntos turísticos locales antes de recorrer la comuna.",
       "etiqueta": "Turismo local",
       "imagen": "img/centro-villarrica.jpg",
-      "alt":"Vista panorámica de la ciudad de Villarrica iluminada al atardecer a orillas del lago Villarrica con el volcán nevado de fondo",
+      "alt": "Vista panorámica de la ciudad de Villarrica iluminada al atardecer a orillas del lago Villarrica con el volcán nevado de fondo",
       "latitud": -39.282,
       "longitud": -72.229
     },
@@ -327,7 +327,7 @@
       "descripcion": "Feria tradicional de Temuco con productos del campo, artesanía y cocinerías.",
       "etiqueta": "Comercio local",
       "imagen": "img/feria-pinto.jpg",
-      "alt":"Puestos cubiertos con frutas, verduras y compradores transitando bajo la estructura metálica de la Feria Pinto en Temuco",
+      "alt": "Puestos cubiertos con frutas, verduras y compradores transitando bajo la estructura metálica de la Feria Pinto en Temuco",
       "latitud": -38.733,
       "longitud": -72.58
     }
@@ -396,6 +396,254 @@
       "comentario": "La ruta está muy buena",
       "fecha": "11-11-2026",
       "puntuacion": 10
+    },
+    {
+      "id": 2,
+      "actividadId": 3,
+      "nombre": "Camila Rodriguez",
+      "comentario": "Fuimos en familia con mis papás y se puede recorrer sin problema. El río es precioso y hay espacio para hacer picnic.",
+      "fecha": "02-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 3,
+      "actividadId": 3,
+      "nombre": "Matías Fierro",
+      "comentario": "Buena opción para un día tranquilo. Recomiendo ir temprano porque al mediodía llega bastante gente.",
+      "fecha": "16-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 4,
+      "actividadId": 4,
+      "nombre": "Daniela Paz",
+      "comentario": "La subida cansa un poco, pero la vista del volcán Llaima y del lago Conguillío lo vale. Lleven harta agua.",
+      "fecha": "25-10-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 5,
+      "actividadId": 4,
+      "nombre": "Felipe Giraldez",
+      "comentario": "Sendero bien marcado. Ojo con el clima: se nubla rápido y en la parte alta corre mucho viento.",
+      "fecha": "09-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 6,
+      "actividadId": 5,
+      "nombre": "Rosa Mendoza",
+      "comentario": "Ideal para descansar después de caminar. Fuimos un día de semana y estaba tranquilo.",
+      "fecha": "30-10-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 7,
+      "actividadId": 5,
+      "nombre": "Ignacio Toro",
+      "comentario": "Las piscinas están muy agradables. Conviene reservar con anticipación los fines de semana.",
+      "fecha": "21-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 8,
+      "actividadId": 6,
+      "nombre": "Valentina Sánchez",
+      "comentario": "Los lagos Chico, Toro y Verde son increíbles. Es largo, así que hay que partir temprano.",
+      "fecha": "18-10-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 9,
+      "actividadId": 6,
+      "nombre": "Tomás Aguirre",
+      "comentario": "Tiene partes con harta pendiente y raíces. Recomiendo bastones y zapatos de trekking.",
+      "fecha": "07-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 10,
+      "actividadId": 7,
+      "nombre": "Javiera Lincolao",
+      "comentario": "Perfecto para salir sin alejarse de Temuco. Desde el mirador se ve toda la ciudad.",
+      "fecha": "12-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 11,
+      "actividadId": 7,
+      "nombre": "Hernán Castro",
+      "comentario": "Lo recorro casi todos los fines de semana. Es corto y está bien cuidado.",
+      "fecha": "23-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 12,
+      "actividadId": 8,
+      "nombre": "Paula Vergara",
+      "comentario": "El color del agua es impresionante. Son pocos minutos de caminata, pero hay escaleras.",
+      "fecha": "01-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 13,
+      "actividadId": 8,
+      "nombre": "Diego Muñoz",
+      "comentario": "Muy bonito, aunque en verano se llena. Se paga entrada.",
+      "fecha": "19-11-2026",
+      "puntuacion": 7
+    },
+    {
+      "id": 14,
+      "actividadId": 9,
+      "nombre": "Constanza Bravo",
+      "comentario": "Ver la Araucaria Madre en persona es emocionante. El bosque de araucarias es lo mejor del parque.",
+      "fecha": "27-10-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 15,
+      "actividadId": 9,
+      "nombre": "Sebastián Ortiz",
+      "comentario": "Sendero largo pero sin grandes subidas. Lleven colación porque no hay dónde comprar.",
+      "fecha": "14-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 16,
+      "actividadId": 10,
+      "nombre": "Francisca Navarro",
+      "comentario": "Los troncos bajo el agua se ven muy bien. Es corto, ideal para ir con niños.",
+      "fecha": "04-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 17,
+      "actividadId": 10,
+      "nombre": "Andrés Pérez",
+      "comentario": "Lindo para sacar fotos temprano, cuando no hay viento y el agua refleja todo.",
+      "fecha": "20-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 18,
+      "actividadId": 11,
+      "nombre": "Martín Rojas",
+      "comentario": "Exigente de verdad, es casi todo subida. Arriba la vista a los volcanes es la mejor que he visto.",
+      "fecha": "26-10-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 19,
+      "actividadId": 11,
+      "nombre": "Catalina Huenchumilla",
+      "comentario": "Solo para quienes están acostumbrados a caminar. Nosotros tardamos casi todo el día.",
+      "fecha": "15-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 20,
+      "actividadId": 12,
+      "nombre": "Nicolás Espinoza",
+      "comentario": "La subida es dura, pero las lagunas de arriba son preciosas. Vale la pena ir con guía.",
+      "fecha": "22-10-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 21,
+      "actividadId": 12,
+      "nombre": "Antonia Weber",
+      "comentario": "Muy buena experiencia. Lleven ropa de abrigo porque arriba hace frío incluso en verano.",
+      "fecha": "10-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 22,
+      "actividadId": 13,
+      "nombre": "Gabriel Sepúlveda",
+      "comentario": "Desde el mirador se ve la cordillera y, en días despejados, hasta el mar. Espectacular.",
+      "fecha": "29-10-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 23,
+      "actividadId": 13,
+      "nombre": "Ignacia Tapia",
+      "comentario": "El camino de acceso es de ripio, así que hay que ir con cuidado en auto.",
+      "fecha": "17-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 24,
+      "actividadId": 14,
+      "nombre": "Pedro Quilaqueo",
+      "comentario": "Caminata corta y tranquila entre araucarias. Buena para complementar la visita a Piedra del Águila.",
+      "fecha": "05-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 25,
+      "actividadId": 15,
+      "nombre": "Fernanda Zúñiga",
+      "comentario": "El salto es muy alto y se escucha desde lejos. El sendero tiene algunas partes resbalosas.",
+      "fecha": "31-10-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 26,
+      "actividadId": 15,
+      "nombre": "Joaquín Valdés",
+      "comentario": "Poca gente y mucha naturaleza. Recomendado si buscan un lugar tranquilo.",
+      "fecha": "22-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 27,
+      "actividadId": 16,
+      "nombre": "Bárbara Inostroza",
+      "comentario": "Caminar sobre la arena volcánica es como estar en otro planeta. Hay que llevar lentes de sol.",
+      "fecha": "08-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 28,
+      "actividadId": 16,
+      "nombre": "Cristóbal Díaz",
+      "comentario": "La subida es empinada al final y el viento es fuerte. Muy buena vista del cráter.",
+      "fecha": "24-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 29,
+      "actividadId": 17,
+      "nombre": "Josefina Kramer",
+      "comentario": "Llegar al glaciar es una experiencia única. Revisen el clima antes, porque cambia rápido.",
+      "fecha": "03-11-2026",
+      "puntuacion": 10
+    },
+    {
+      "id": 30,
+      "actividadId": 17,
+      "nombre": "Esteban Uribe",
+      "comentario": "Sendero largo y con algunas partes de piedra suelta. Recomiendo ir acompañado.",
+      "fecha": "18-11-2026",
+      "puntuacion": 8
+    },
+    {
+      "id": 31,
+      "actividadId": 18,
+      "nombre": "Amanda Yáñez",
+      "comentario": "Las araucarias con el volcán Lonquimay de fondo son hermosas. Ruta tranquila y poco concurrida.",
+      "fecha": "13-11-2026",
+      "puntuacion": 9
+    },
+    {
+      "id": 32,
+      "actividadId": 18,
+      "nombre": "Rodrigo Jara",
+      "comentario": "Buen sendero para una tarde. Está bien señalizado.",
+      "fecha": "25-11-2026",
+      "puntuacion": 8
     }
   ]
 }

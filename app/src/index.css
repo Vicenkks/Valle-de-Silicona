@@ -1288,7 +1288,15 @@ body.tema-oscuro .leaflet-control-attribution a {
   position: relative;
   overflow: hidden;
   min-height: 420px;
-  padding: 56px 48px;
+  /* Ocupa todo el ancho de la pantalla; el texto queda alineado
+     con el resto del contenido (1152 px al centro) */
+  width: 100%;
+  max-width: none;
+  margin: 0 0 12px;
+  padding: 56px max(24px, calc((100% - 1152px) / 2));
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .banner-imagen {
@@ -1400,4 +1408,98 @@ body.tema-oscuro .banner .introduccion {
   .banner-imagen {
     height: 100%;
   }
+}
+
+/* ---------- Planificar la salida: pronóstico y cómo llegar ---------- */
+.acciones-ruta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.acciones-ruta .boton {
+  margin-top: 0;
+}
+
+.titulo-pronostico {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  color: #133c24;
+}
+
+.pronostico {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pronostico li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #d5e5d8;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+body.tema-oscuro .titulo-pronostico {
+  color: #e6efe9;
+}
+
+body.tema-oscuro .pronostico li {
+  background: #121a15;
+  border-color: #2e3d33;
+}
+
+/* Día con lluvia probable: se marca el porcentaje, sin cartel aparte */
+.pronostico .dia-lluvioso .lluvia {
+  font-weight: 700;
+  color: #1f5e3b;
+}
+
+body.tema-oscuro .pronostico .dia-lluvioso .lluvia {
+  color: #7fd6a3;
+}
+
+/* Paso suave del banner a la sección de abajo: la foto se funde
+   con el color de fondo de la página en vez de cortarse en una línea */
+.banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(246, 249, 247, 0), #f6f9f7);
+}
+
+body.tema-oscuro .banner::after {
+  background: linear-gradient(to bottom, rgba(28, 28, 28, 0), #1c1c1c);
+}
+
+@media (max-width: 820px) {
+  .banner::after {
+    height: 70px;
+  }
+}
+
+/* ---------- Íconos del tiempo (sol, nubes, lluvia...) ---------- */
+.icono-clima {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.cielo-actual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
