@@ -1,5 +1,6 @@
 # Valle-de-Silicona
-Proyecto grupal para Front-End.
+
+Equipo de desarrollo para el proyecto "EcoRutas" de la asignatura Desarrollo de FrontEnd.
 
 ## Integrantes y roles (Sprint actual)
 
@@ -13,7 +14,8 @@ Proyecto grupal para Front-End.
 | Maria R. Henríquez | Developer |
 
 ## Descripción breve
-EcoRuta es un sitio web en el que puedes planificar tus salidas hacia el sur de chile, con rutas guiadas y economicas.
+
+EcoRutas es un sitio web para habitantes y turistas de La Araucanía que reúne en un solo lugar rutas con su dificultad y accesibilidad, el clima y el pronóstico de cada ruta, los emprendimientos cercanos y las reseñas de la comunidad.
 
 ## Tecnologías utilizadas
 
@@ -23,6 +25,7 @@ EcoRuta es un sitio web en el que puedes planificar tus salidas hacia el sur de 
 - React + Vite (`HashRouter`) y `json-server` para API REST local
 
 ## Estructura del proyecto
+
 ```text
 Valle-de-Silicona/
 ├── app/            # Aplicación React + Vite y API local (db.json)
@@ -34,11 +37,11 @@ Valle-de-Silicona/
 ├── pages/          # Páginas secundarias del sitio estático (HTML)
 └── index.html      # Página principal del sitio estático
 ```
+
 ## Cómo ejecutar el proyecto
 
-```bash
-# Abrir index.html en un navegador
-```
+- **Sitio Estático:** abrir `index.html`(en la raiz del repositorio) en un navegador web.
+- **Aplicación React:** seguir los pasos de la siguiente sección.
 
 ## Cómo levantar la API en local
 
@@ -56,10 +59,10 @@ Mantener dos terminales abiertas, ambas dentro de `app`:
 
 | Terminal | Comando | Dirección |
 |---|---|---|
-| API | `npm run api` | http://localhost:3001 |
-| React | `npm run dev` | http://localhost:5173 |
+| API | `npm run api` | `http://localhost:3001` |
+| React | `npm run dev` | `http://localhost:5173` |
 
-Abrir http://localhost:3001/rutas para comprobar que la API devuelve JSON.
+Abrir `http://localhost:3001/rutas` para comprobar que la API devuelve JSON.
 También existen `/emprendimientos`, `/ofertas` y `/resenas`. La dirección base se define en
 `app/src/api.js` mediante `API_URL`. Las imágenes están en `app/public/img`.
 
@@ -141,7 +144,7 @@ Campos: `id`, `nombre`, `distanciaKm`, `dificultad`, `descripcion`, `imagen`, `a
 | `descripcion` | string | `Algunos operadores locales ofrecen descuentos...` | Obligatorio. |
 | `etiqueta` | string | `Aventura` | Categoría de la oferta. |
 | `imagen` | string | `img/descenso-rio-tolten.jpg` | Ruta de la imagen. |
-| `alt` | string | `Descenso en balsa por el río Toltén` | Texto alternativo de la imagen. |
+| `alt` | string | `Grupo de personas con chaleco salvavidas remando en una balsa...` | Texto alternativo de la imagen. |
 | `enlaceTexto` | string | `Consultar en Sernatur` | Opcional. |
 | `enlaceUrl` | string | `https://www.sernatur.cl/` | Opcional. Si empieza con `/` es un enlace interno; si no, se abre en una pestaña nueva. |
 
@@ -160,7 +163,8 @@ Campos: `id`, `nombre`, `distanciaKm`, `dificultad`, `descripcion`, `imagen`, `a
 
 - **Entorno publicado:** Comprobado el aviso de versión publicada, carga de recursos con rutas relativas, enlace de navegación hacia `aplicacion/` y enrutamiento mediante `HashRouter` sin errores `404`.
 - **Resiliencia ante fallos:** Validado mediante bloqueo de URL en DevTools (*Network*) que tanto la indisponibilidad de la API propia (`json-server`) como de la API externa (`Open-Meteo`) muestran mensajes controlados dentro de su propia sección sin interrumpir el resto de la interfaz.
-- **Diseño responsivo:** Revisada la visualización móvil (`414px`) sin desbordamiento horizontal ni errores en consola.
+- **Diseño responsivo:** Revisada la visualización móvil a `375px` de ancho, sin desbordamiento horizontal ni errores en consola.
+- **Accesibilidad:** Lighthouse, categoria de accesibilidad con 90% en Inicio y en las demás vistas revisadas.
 
 ## Estado del proyecto
 

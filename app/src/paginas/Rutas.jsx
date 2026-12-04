@@ -125,7 +125,7 @@ export default function Rutas() {
             </div>
 
             {busqueda && (
-                <div>
+                <div className="barra-busqueda-activa">
                     <p>Resultados para: "{busqueda}"</p>
 
                     <button

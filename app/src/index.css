@@ -1,6 +1,6 @@
 /* EcoRuta Temuco · estilos del sitio
    Es el mismo archivo en las dos versiones:
-   semana9/estilos.css y app/src/index.css.
+   semana 9/estilos.css y app/src/index.css.
    En React se importa una sola vez, en main.jsx. */
 
 * {
@@ -115,27 +115,40 @@ textarea:focus-visible {
 
 /* ---------- Banner Principal (Inicio) ---------- */
 .banner {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 40px;
-  width: calc(100% - 48px);
-  max-width: 1152px;
-  margin: 28px auto 12px;
-  padding: 36px 40px;
+  min-height: 420px;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 12px;
+  padding: 56px max(24px, calc((100% - 1152px) / 2));
   background: linear-gradient(135deg, #eef6f0 0%, #ffffff 100%);
-  border: 1px solid #dce8de;
-  border-radius: 18px;
-  box-shadow: 0 6px 24px rgba(19, 60, 36, 0.05);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .banner > div:first-child {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  flex: 1 1 440px;
+  flex: 0 1 560px;
+}
+
+.banner h1 {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #133c24;
 }
 
 .banner h2 {
@@ -151,6 +164,10 @@ textarea:focus-visible {
   color: #3a4d41;
   line-height: 1.55;
   max-width: 52ch;
+}
+
+.banner .introduccion {
+  color: #2c3e33;
 }
 
 /* Buscador en Banner */
@@ -180,54 +197,84 @@ textarea:focus-visible {
   outline: none;
 }
 
-.banner .buscador button {
-  height: 44px;
-  padding: 0 22px;
-  border: 0;
-  border-radius: 10px;
-  background: #133c24;
+/* Botones principales del banner con colores unificados */
+.banner .buscador button,
+.banner .boton,
+.banner .boton-explorar {
+  background-color: #133c24;
+  border: 1.5px solid #133c24;
   color: #ffffff;
   font: inherit;
   font-weight: 700;
   font-size: 14px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.15s;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.banner .buscador button:hover {
-  background: #1f5e3b;
+.banner .buscador button {
+  height: 44px;
+  padding: 0 22px;
 }
 
-.banner .buscador button:active {
+.banner .boton,
+.banner .boton-explorar {
+  display: inline-block;
+  padding: 10px 20px;
+}
+
+.banner .buscador button:hover,
+.banner .boton:hover,
+.banner .boton-explorar:hover {
+  background-color: #1f7a4a;
+  border-color: #1f7a4a;
+  color: #ffffff;
+}
+
+.banner .buscador button:active,
+.banner .boton:active,
+.banner .boton-explorar:active {
   transform: scale(0.98);
 }
 
-.banner .boton-explorar {
-  display: inline-block;
-  background-color: #1f7a4a;
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-  box-shadow: 0 3px 10px rgba(31, 122, 74, 0.22);
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.banner .boton-explorar:hover {
-  background-color: #165c37;
-  transform: translateY(-1px);
-}
-
 .banner-imagen {
-  flex: 1 1 380px;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 480px;
-  height: 290px;
+  max-width: none;
+  height: 100%;
   object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(19, 60, 36, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 0;
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(246, 249, 247, 0.95) 0%,
+    rgba(246, 249, 247, 0.8) 40%,
+    rgba(246, 249, 247, 0.15) 75%,
+    rgba(246, 249, 247, 0) 100%
+  );
+}
+
+/* Paso suave del banner a la sección de abajo */
+.banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(246, 249, 247, 0), #f6f9f7);
 }
 
 /* ---------- Contenedor Principal y Secciones ---------- */
@@ -354,7 +401,6 @@ main {
   margin-bottom: 14px;
 }
 
-/* .cuerpo .sello gana a ".cuerpo p" en la página de detalle */
 .cuerpo .sello {
   color: #2b5b84;
 }
@@ -537,7 +583,26 @@ main {
   box-shadow: 0 3px 8px rgba(31, 122, 74, 0.2);
 }
 
-/* Nota en letra pequeña, separada de las tarjetas (Ofertas, emprendimientos cercanos) */
+.barra-busqueda-activa {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.barra-busqueda-activa p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a4d41;
+}
+
+.barra-busqueda-activa .boton {
+  margin-top: 0;
+  cursor: pointer;
+}
+
+/* Nota en letra pequeña, separada de las tarjetas */
 .nota {
   margin-top: 28px;
   font-size: 14px;
@@ -562,7 +627,7 @@ main {
   margin-bottom: 20px;
 }
 
-/* ---------- Detalle de Ruta + Reseñas (Mismo ancho exacto: 1152px / 100%-48px) ---------- */
+/* ---------- Detalle de Ruta + Reseñas ---------- */
 .lista:has(.tarjeta.detalle) {
   width: 100% !important;
   max-width: none !important;
@@ -839,6 +904,49 @@ main {
   margin-bottom: 14px;
 }
 
+/* ---------- Planificar la salida: pronóstico y cómo llegar ---------- */
+.acciones-ruta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.acciones-ruta .boton {
+  margin-top: 0;
+}
+
+.titulo-pronostico {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  color: #133c24;
+}
+
+.pronostico {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pronostico li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #d5e5d8;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.pronostico .dia-lluvioso .lluvia {
+  font-weight: 700;
+  color: #1f5e3b;
+}
+
 /* ---------- Widgets de Clima y Calidad del Aire ---------- */
 .clima {
   max-width: 460px;
@@ -869,6 +977,18 @@ main {
   font-size: 13.5px;
   font-weight: 700;
   color: #1f7a4a;
+}
+
+.icono-clima {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.cielo-actual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .calidad-aire {
@@ -905,6 +1025,43 @@ main {
 .calidad-aire .fuente a {
   color: #1f7a4a;
   font-weight: 700;
+}
+
+/* ---------- Mapa de rutas (OpenStreetMap + Leaflet) ---------- */
+.mapa-rutas {
+  height: 420px;
+  border: 1px solid #e1e8e2;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.punto-mapa {
+  background: #1f7a4a;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.punto-mapa:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 2px;
+}
+
+.globo-mapa strong {
+  display: block;
+  font-size: 14px;
+  color: #133c24;
+}
+
+.globo-mapa p {
+  margin: 4px 0 8px !important;
+  color: #4a5c50;
+}
+
+.globo-mapa .enlace-globo {
+  font-weight: 700;
+  color: #1f7a4a;
 }
 
 /* ---------- Pie de página ---------- */
@@ -951,10 +1108,21 @@ main {
   }
 
   .banner {
-    width: calc(100% - 32px);
-    margin: 16px auto 8px;
-    padding: 24px 20px;
+    min-height: 0;
+    padding: 32px 20px;
     gap: 24px;
+  }
+
+  .banner::before {
+    background: rgba(246, 249, 247, 0.85);
+  }
+
+  .banner::after {
+    height: 70px;
+  }
+
+  .banner h1 {
+    font-size: 28px;
   }
 
   .banner h2 {
@@ -966,13 +1134,16 @@ main {
     flex-direction: column;
   }
 
+  .banner .buscador input {
+    flex: none;
+  }
+
   .banner .buscador button {
     width: 100%;
   }
 
   .banner-imagen {
-    max-width: 100%;
-    height: 220px;
+    height: 100%;
   }
 
   .lista {
@@ -1022,6 +1193,10 @@ main {
     margin: 24px 16px 0;
   }
 
+  .mapa-rutas {
+    height: 320px;
+  }
+
   .pie {
     flex-direction: column;
     align-items: flex-start;
@@ -1066,9 +1241,11 @@ body.tema-oscuro .encabezado {
 }
 
 body.tema-oscuro .logo,
+body.tema-oscuro .banner h1,
 body.tema-oscuro .banner h2,
 body.tema-oscuro .lista > h2,
-body.tema-oscuro .cuerpo h3 {
+body.tema-oscuro .cuerpo h3,
+body.tema-oscuro .titulo-pronostico {
   color: #e6efe9;
 }
 
@@ -1081,6 +1258,46 @@ body.tema-oscuro .meta {
 
 body.tema-oscuro .banner {
   background: linear-gradient(135deg, #1a2a20 0%, #121a15 100%);
+}
+
+body.tema-oscuro .banner::before {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 26, 21, 0.95) 0%,
+    rgba(18, 26, 21, 0.8) 40%,
+    rgba(18, 26, 21, 0.2) 75%,
+    rgba(18, 26, 21, 0) 100%
+  );
+}
+
+body.tema-oscuro .banner::after {
+  background: linear-gradient(to bottom, rgba(28, 28, 28, 0), #1c1c1c);
+}
+
+body.tema-oscuro .banner .introduccion {
+  color: #cdd9d1;
+}
+
+@media (max-width: 820px) {
+  body.tema-oscuro .banner::before {
+    background: rgba(18, 26, 21, 0.85);
+  }
+}
+
+body.tema-oscuro .banner .buscador button,
+body.tema-oscuro .banner .boton,
+body.tema-oscuro .banner .boton-explorar {
+  background-color: #7fd6a3;
+  border-color: #7fd6a3;
+  color: #121a15;
+}
+
+body.tema-oscuro .banner .buscador button:hover,
+body.tema-oscuro .banner .boton:hover,
+body.tema-oscuro .banner .boton-explorar:hover {
+  background-color: #5ec487;
+  border-color: #5ec487;
+  color: #121a15;
 }
 
 body.tema-oscuro .tarjeta {
@@ -1096,6 +1313,7 @@ body.tema-oscuro .resena-top strong {
 body.tema-oscuro .subtitulo-rutas,
 body.tema-oscuro .subtitulo-emprendimientos,
 body.tema-oscuro .descripcion-emprendimiento,
+body.tema-oscuro .barra-busqueda-activa p,
 body.tema-oscuro .nota,
 body.tema-oscuro .resena p,
 body.tema-oscuro .formulario label,
@@ -1104,7 +1322,7 @@ body.tema-oscuro .calidad-aire .fuente {
   color: #b8c7bd;
 }
 
-/* Enlaces y botones verdes: un verde más claro para que se lea sobre fondo oscuro */
+/* Enlaces y botones verdes en modo oscuro */
 body.tema-oscuro .boton,
 body.tema-oscuro .boton-filtro,
 body.tema-oscuro .calidad-aire a {
@@ -1123,7 +1341,7 @@ body.tema-oscuro .boton-filtro {
   background: transparent;
 }
 
-/* Secciones y cajas que tenían fondo blanco o verde muy claro */
+/* Secciones y cajas en modo oscuro */
 body.tema-oscuro .calidad-aire,
 body.tema-oscuro .lista.resenas,
 body.tema-oscuro .resena,
@@ -1139,7 +1357,8 @@ body.tema-oscuro .formulario select,
 body.tema-oscuro .formulario textarea,
 body.tema-oscuro .resenas form input,
 body.tema-oscuro .resenas form select,
-body.tema-oscuro .resenas form textarea {
+body.tema-oscuro .resenas form textarea,
+body.tema-oscuro .pronostico li {
   background: #121a15;
   color: #e6efe9;
   border-color: #3d5045;
@@ -1166,7 +1385,10 @@ body.tema-oscuro .cuerpo .sello.no-accesible {
   color: #f0c36b;
 }
 
-/* La regla original usa !important, así que aquí también hace falta */
+body.tema-oscuro .pronostico .dia-lluvioso .lluvia {
+  color: #7fd6a3;
+}
+
 body.tema-oscuro .descripcion-emprendimiento {
   color: #b8c7bd !important;
 }
@@ -1175,7 +1397,7 @@ body.tema-oscuro .emprendimiento p {
   color: #7fd6a3;
 }
 
-/* Bordes: en modo claro son gris muy claro y en negro se ven como líneas blancas */
+/* Bordes en modo oscuro */
 body.tema-oscuro .encabezado,
 body.tema-oscuro .banner,
 body.tema-oscuro .tarjeta,
@@ -1190,59 +1412,13 @@ body.tema-oscuro .resenas-encabezado,
 body.tema-oscuro .resena,
 body.tema-oscuro .resenas form,
 body.tema-oscuro .clima,
-body.tema-oscuro .calidad-aire {
+body.tema-oscuro .calidad-aire,
+body.tema-oscuro .mapa-rutas,
+body.tema-oscuro .pronostico li {
   border-color: #2e3d33;
 }
 
-/* ===== Mapa de rutas (OpenStreetMap + Leaflet) ===== */
-.mapa-rutas {
-  height: 420px;
-  border: 1px solid #e1e8e2;
-  border-radius: 14px;
-  overflow: hidden;
-  z-index: 0; /* para que el mapa no tape el encabezado al hacer scroll */
-}
-
-.punto-mapa {
-  background: #1f7a4a;
-  border: 3px solid #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.punto-mapa:focus-visible {
-  outline: 3px solid #f9a826;
-  outline-offset: 2px;
-}
-
-.globo-mapa strong {
-  display: block;
-  font-size: 14px;
-  color: #133c24;
-}
-
-.globo-mapa p {
-  margin: 4px 0 8px !important;
-  color: #4a5c50;
-}
-
-.globo-mapa .enlace-globo {
-  font-weight: 700;
-  color: #1f7a4a;
-}
-
-body.tema-oscuro .mapa-rutas {
-  border-color: #2e3d33;
-}
-
-@media (max-width: 820px) {
-  .mapa-rutas {
-    height: 320px;
-  }
-}
-
-/* Mapa en modo oscuro: el mapa oscuro lo pone MapaRutas.jsx;
-   aquí solo el fondo mientras cargan las imágenes */
+/* Mapa en modo oscuro */
 body.tema-oscuro .mapa-rutas {
   background: #262626;
 }
@@ -1282,224 +1458,4 @@ body.tema-oscuro .leaflet-control-attribution {
 
 body.tema-oscuro .leaflet-control-attribution a {
   color: #7fd6a3;
-}
-
-.banner {
-  position: relative;
-  overflow: hidden;
-  min-height: 420px;
-  /* Ocupa todo el ancho de la pantalla; el texto queda alineado
-     con el resto del contenido (1152 px al centro) */
-  width: 100%;
-  max-width: none;
-  margin: 0 0 12px;
-  padding: 56px max(24px, calc((100% - 1152px) / 2));
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.banner-imagen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-  box-shadow: none;
-  z-index: 0;
-}
-
-.banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(246, 249, 247, 0.95) 0%,
-    rgba(246, 249, 247, 0.8) 40%,
-    rgba(246, 249, 247, 0.15) 75%,
-    rgba(246, 249, 247, 0) 100%
-  );
-}
-
-.banner > div:first-child {
-  position: relative;
-  z-index: 2;
-  flex: 0 1 560px;
-}
-
-.banner h1 {
-  font-size: 40px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #133c24;
-}
-
-.banner .introduccion {
-  color: #2c3e33;
-}
-
-/* "Explorar actividades" relleno, como botón principal del banner */
-.banner .boton {
-  background-color: #1f5e3b;
-  border-color: #1f5e3b;
-  color: #ffffff;
-  padding: 10px 20px;
-}
-
-.banner .boton:hover {
-  background-color: #133c24;
-  border-color: #133c24;
-}
-
-body.tema-oscuro .banner .boton {
-  background-color: #7fd6a3;
-  border-color: #7fd6a3;
-  color: #121a15;
-}
-
-/* Modo oscuro: la capa pasa a ser oscura */
-body.tema-oscuro .banner::before {
-  background: linear-gradient(
-    90deg,
-    rgba(18, 26, 21, 0.95) 0%,
-    rgba(18, 26, 21, 0.8) 40%,
-    rgba(18, 26, 21, 0.2) 75%,
-    rgba(18, 26, 21, 0) 100%
-  );
-}
-
-body.tema-oscuro .banner h1 {
-  color: #e6efe9;
-}
-
-body.tema-oscuro .banner .introduccion {
-  color: #cdd9d1;
-}
-
-/* Celular: la capa cubre todo el banner para que el texto se lea sobre la foto */
-@media (max-width: 820px) {
-  .banner {
-    min-height: 0;
-    padding: 32px 20px;
-  }
-
-  .banner::before {
-    background: rgba(246, 249, 247, 0.85);
-  }
-
-  body.tema-oscuro .banner::before {
-    background: rgba(18, 26, 21, 0.85);
-  }
-
-  .banner h1 {
-    font-size: 28px;
-  }
-
-  /* En columna, "flex: 1" le quitaba el alto al campo de búsqueda */
-  .banner .buscador input {
-    flex: none;
-  }
-
-  .banner-imagen {
-    height: 100%;
-  }
-}
-
-/* ---------- Planificar la salida: pronóstico y cómo llegar ---------- */
-.acciones-ruta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.acciones-ruta .boton {
-  margin-top: 0;
-}
-
-.titulo-pronostico {
-  margin: 16px 0 8px;
-  font-size: 16px;
-  color: #133c24;
-}
-
-.pronostico {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pronostico li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border: 1px solid #d5e5d8;
-  border-radius: 10px;
-  background: #ffffff;
-  font-size: 14px;
-}
-
-body.tema-oscuro .titulo-pronostico {
-  color: #e6efe9;
-}
-
-body.tema-oscuro .pronostico li {
-  background: #121a15;
-  border-color: #2e3d33;
-}
-
-/* Día con lluvia probable: se marca el porcentaje, sin cartel aparte */
-.pronostico .dia-lluvioso .lluvia {
-  font-weight: 700;
-  color: #1f5e3b;
-}
-
-body.tema-oscuro .pronostico .dia-lluvioso .lluvia {
-  color: #7fd6a3;
-}
-
-/* Paso suave del banner a la sección de abajo: la foto se funde
-   con el color de fondo de la página en vez de cortarse en una línea */
-.banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 120px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(246, 249, 247, 0), #f6f9f7);
-}
-
-body.tema-oscuro .banner::after {
-  background: linear-gradient(to bottom, rgba(28, 28, 28, 0), #1c1c1c);
-}
-
-@media (max-width: 820px) {
-  .banner::after {
-    height: 70px;
-  }
-}
-
-/* ---------- Íconos del tiempo (sol, nubes, lluvia...) ---------- */
-.icono-clima {
-  flex: none;
-  width: 44px;
-  height: 44px;
-}
-
-.cielo-actual {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
