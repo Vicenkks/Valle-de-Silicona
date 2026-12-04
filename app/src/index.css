@@ -1526,3 +1526,12 @@ body.tema-oscuro .banner::after {
   font-weight: 700;
   cursor: pointer;
 }
+
+.tarjeta-cargando {
+  height: 450px;
+  background: #eef3ef;
+}
+
+body.tema-oscuro .tarjeta-cargando {
+  background: #262b28;
+}

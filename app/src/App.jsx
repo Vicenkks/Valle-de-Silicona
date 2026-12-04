@@ -1,15 +1,18 @@
-import React from 'react';
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from "react-router";
 import Nav from './componentes/nav.jsx';
 import Footer from './componentes/footer.jsx';
 
 import Inicio from './paginas/Inicio.jsx';
-import Rutas from './paginas/Rutas.jsx';
-import DetalleRuta from './paginas/DetalleRuta.jsx';
-import Emprendimientos from './paginas/Emprendimientos.jsx';
-import Listado2 from './paginas/Listado2.jsx';
-import Ofertas from './paginas/Ofertas.jsx';
 import NoEncontrada from './paginas/NoEncontrada.jsx';
+
+// Inicio viene en la carga principal; las demás páginas se descargan
+// recién cuando la persona entra a ellas.
+const Rutas = lazy(() => import('./paginas/Rutas.jsx'));
+const DetalleRuta = lazy(() => import('./paginas/DetalleRuta.jsx'));
+const Emprendimientos = lazy(() => import('./paginas/Emprendimientos.jsx'));
+const Listado2 = lazy(() => import('./paginas/Listado2.jsx'));
+const Ofertas = lazy(() => import('./paginas/Ofertas.jsx'));
 import AvisoPublicacion from './componentes/AvisoPublicacion.jsx';
 
 export default function App() {
@@ -19,6 +22,13 @@ export default function App() {
       
       <main>
         <AvisoPublicacion />
+        <Suspense
+          fallback={
+            <p className="estado" role="status">
+              Cargando página...
+            </p>
+          }
+        >
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/rutas" element={<Rutas />} />
@@ -28,6 +38,7 @@ export default function App() {
           <Route path="/resenas" element={<Listado2 />} />
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
+        </Suspense>
       </main>
 
       <Footer />
