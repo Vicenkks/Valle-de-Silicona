@@ -60,7 +60,7 @@ Mantener dos terminales abiertas, ambas dentro de `app`:
 | React | `npm run dev` | http://localhost:5173 |
 
 Abrir http://localhost:3001/rutas para comprobar que la API devuelve JSON.
-También existen `/emprendimientos` y `/resenas`. La dirección base se define en
+También existen `/emprendimientos`, `/ofertas` y `/resenas`. La dirección base se define en
 `app/src/api.js` mediante `API_URL`. Las imágenes están en `app/public/img`.
 
 En el detalle de una ruta se pueden crear y borrar reseñas. Su campo de relación
@@ -82,13 +82,79 @@ localmente con ambos servidores encendidos.
 
 ## API pública externa
 
-- **Nombre:** Open-Meteo (Air Quality API)
-- **URL base:** `https://air-quality-api.open-meteo.com/v1/air-quality`
-- **Endpoint utilizado:** `?latitude=-38.74&longitude=-72.60&current=pm2_5,pm10,uv_index`
-- **Autenticación:** No requiere clave (*API key*) ni registro.
-- **Prueba CORS:** Aprobada. La API responde con cabeceras CORS abiertas (`Access-Control-Allow-Origin: *`), permitiendo peticiones `fetch` directas desde el navegador tanto en `localhost` como en GitHub Pages sin proxy.
-- **Vista donde aparece:** Inicio (`app/src/paginas/Inicio.jsx`), mediante el componente `CalidadAire.jsx`.
-- **Utilidad para el usuario:** Permite consultar en vivo los niveles de material particulado (PM 2,5 y PM 10) y el índice UV en Temuco antes de planificar una salida al aire libre.
+El proyecto usa **dos APIs públicas de Open-Meteo**. Ninguna requiere clave (*API key*) ni registro, y ambas responden con cabeceras CORS abiertas (`Access-Control-Allow-Origin: *`), por lo que se consultan con `fetch` directo desde el navegador, tanto en `localhost` como en GitHub Pages, sin proxy. Las dos reciben `latitude` y `longitude`: sin parámetros usan las de Temuco (`-38.74`, `-72.60`) y en el detalle de una ruta usan las coordenadas de esa ruta.
+
+### 1. Open-Meteo Forecast (clima, obligatoria)
+
+- **URL base:** `https://api.open-meteo.com`
+- **Endpoint utilizado:** `/v1/forecast?latitude=-38.74&longitude=-72.60&current=temperature_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=America/Santiago`
+- **Autenticación:** No requiere clave.
+- **Vistas donde aparece:** **Inicio** (`app/src/paginas/Inicio.jsx`), con las coordenadas de Temuco, y **detalle de ruta** (`app/src/paginas/DetalleRuta.jsx`), con la `latitud` y `longitud` de la ruta. En ambos casos mediante el componente `Clima.jsx`.
+- **Utilidad para el usuario:** Muestra el clima actual (temperatura, viento y estado del cielo, con ícono) y el pronóstico de los próximos 4 días con temperatura máxima y mínima y probabilidad de lluvia (el código del clima se traduce a texto, por ejemplo "Lluvia" o "Despejado"), para decidir si conviene hacer la ruta y qué día.
+
+### 2. Open-Meteo Air Quality (calidad del aire)
+
+- **URL base:** `https://air-quality-api.open-meteo.com`
+- **Endpoint utilizado:** `/v1/air-quality?latitude=-38.74&longitude=-72.60&current=pm2_5,pm10,uv_index&timezone=America/Santiago`
+- **Autenticación:** No requiere clave.
+- **Vistas donde aparece:** **Inicio**, con las coordenadas de Temuco, y **detalle de ruta**, con las coordenadas de la ruta. En ambos casos mediante el componente `CalidadAire.jsx`.
+- **Utilidad para el usuario:** Permite consultar en vivo los niveles de material particulado (PM 2,5 y PM 10) y el índice UV, y entrega un consejo para salir al aire libre (por ejemplo, evitar el ejercicio intenso si la calidad del aire es mala o usar bloqueador si el UV es alto). El nivel de PM 2,5 se clasifica según los rangos de la norma chilena.
+
+Si una API externa falla, el error se muestra dentro de su propia sección y el resto de la página sigue funcionando.
+
+## Decisiones técnicas
+
+- **`HashRouter`:** las rutas de React van después de `#` (por ejemplo `#/rutas/3`). GitHub Pages es un hosting estático sin servidor que redirija todas las rutas a `index.html`, así que con un router normal, recargar la página o abrir un enlace directo daría error 404. Con `HashRouter` el navegador siempre carga el mismo archivo y React resuelve la ruta.
+- **`json-server`:** simula una API REST completa a partir de `app/db.json` (GET, POST y DELETE) sin programar un backend. Se usa la versión 0.17.4 y se levanta con `npm run api` en el puerto 3001. Sirve para demostrar el CRUD de reseñas con una API propia.
+- **`API_URL` según `import.meta.env.PROD`:** en `app/src/api.js`, cuando la app se compila para publicar (`npm run build`), `import.meta.env.PROD` es `true` y `API_URL` apunta a una dirección que no existe (`https://api-propia.invalid`), porque GitHub Pages no puede ejecutar json-server. En desarrollo (`npm run dev`) vale `http://localhost:3001`. El mismo valor activa el aviso de versión publicada (`AvisoPublicacion.jsx`). Así el mismo código funciona en ambos entornos sin editarlo a mano, y la demostración de la API propia se hace en local.
+- **Leaflet + mapa de Esri:** el mapa de rutas de Inicio (`MapaRutas.jsx`) usa Leaflet con teselas grises de Esri (`World_Light_Gray` y `World_Dark_Gray`), que no piden clave. Cada ruta se dibuja con su `latitud` y `longitud`, y al hacer clic en un punto se muestra su nombre y un enlace a su ficha.
+- **Modo oscuro con clase en `<body>`:** `BotonTema.jsx` agrega o quita la clase `tema-oscuro` en `<body>` y guarda la elección en `localStorage`, de modo que se recuerda al volver. Todo el CSS oscuro se activa con esa única clase, y el mapa observa el cambio de clase para cambiar entre su versión clara y oscura.
+- **Clima por ruta con latitud y longitud:** cada ruta guarda sus coordenadas en `db.json`. El detalle de la ruta se las pasa a `Clima.jsx` y `CalidadAire.jsx`, por lo que el pronóstico y el aire corresponden al lugar exacto de la ruta y no solo a Temuco. Si una ruta no tiene coordenadas, esas secciones no se muestran.
+
+## Recursos de la API propia
+
+Todos los recursos viven en `app/db.json` y se consultan desde `API_URL`.
+
+| Recurso | Endpoint | Dónde se usa |
+|---|---|---|
+| Rutas | `/rutas` | Inicio, Rutas, detalle de ruta y mapa |
+| Emprendimientos | `/emprendimientos` | Emprendimientos y "emprendimientos cerca" en el detalle |
+| Ofertas | `/ofertas` | Ofertas |
+| Reseñas | `/resenas` | Detalle de ruta y listado de reseñas |
+
+### `/rutas`
+
+Campos: `id`, `nombre`, `distanciaKm`, `dificultad`, `descripcion`, `imagen`, `alt`, `enlaceTexto`, `enlaceUrl` y los tres siguientes, que se agregaron para el clima, el mapa y la accesibilidad:
+
+| Campo | Tipo | Ejemplo | Notas |
+|---|---|---|---|
+| `latitud` | number | `-39.0356` | Se usa para el mapa, el clima y la calidad del aire. |
+| `longitud` | number | `-73.0586` | Se usa para el mapa, el clima y la calidad del aire. |
+| `accesible` | boolean | `true` | Si es `true` muestra el sello "Accesible"; si es `false`, avisa que no es accesible para movilidad reducida. |
+
+### `/ofertas`
+
+| Campo | Tipo | Ejemplo | Notas |
+|---|---|---|---|
+| `id` | number | `1` | Lo genera el servidor. |
+| `titulo` | string | `Tour de aventura` | Obligatorio. |
+| `descripcion` | string | `Algunos operadores locales ofrecen descuentos...` | Obligatorio. |
+| `etiqueta` | string | `Aventura` | Categoría de la oferta. |
+| `imagen` | string | `img/descenso-rio-tolten.jpg` | Ruta de la imagen. |
+| `alt` | string | `Descenso en balsa por el río Toltén` | Texto alternativo de la imagen. |
+| `enlaceTexto` | string | `Consultar en Sernatur` | Opcional. |
+| `enlaceUrl` | string | `https://www.sernatur.cl/` | Opcional. Si empieza con `/` es un enlace interno; si no, se abre en una pestaña nueva. |
+
+### `/resenas`
+
+| Campo | Tipo | Ejemplo | Notas |
+|---|---|---|---|
+| `id` | number | `1` | Lo genera el servidor. |
+| `actividadId` | number | `3` | Relación con `/rutas` (`id` de la ruta). |
+| `nombre` | string | `juanita` | Obligatorio. |
+| `comentario` | string | `La ruta está muy buena` | Obligatorio. |
+| `fecha` | string | `11-11-2026` | La genera el frontend (DD-MM-YYYY). |
+| `puntuacion` | number | `10` | Obligatoria, de 1 a 10. |
 
 ## Verificación QA (Publicación y APIs)
 
@@ -99,7 +165,7 @@ localmente con ambos servidores encendidos.
 ## Estado del proyecto
 
 - Sprint actual: Sprint 3
-- Última actualización: 1 de diciembre de 2026
+- Última actualización: 3 de diciembre de 2026
 
 ## Tablero Kanban
 
