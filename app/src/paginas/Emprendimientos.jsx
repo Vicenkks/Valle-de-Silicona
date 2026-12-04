@@ -56,6 +56,7 @@ export default function Emprendimientos() {
               titulo={item.titulo}
               descripcion={item.descripcion}
               imagen={item.imagen}
+              alt={item.alt}
             />
           ))}
         </div>
