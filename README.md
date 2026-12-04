@@ -164,18 +164,18 @@ Campos: `id`, `nombre`, `distanciaKm`, `dificultad`, `descripcion`, `imagen`, `a
 - **Entorno publicado:** Comprobado el aviso de versión publicada, carga de recursos con rutas relativas, enlace de navegación hacia `aplicacion/` y enrutamiento mediante `HashRouter` sin errores `404`.
 - **Resiliencia ante fallos:** Validado mediante bloqueo de URL en DevTools (*Network*) que tanto la indisponibilidad de la API propia (`json-server`) como de la API externa (`Open-Meteo`) muestran mensajes controlados dentro de su propia sección sin interrumpir el resto de la interfaz.
 - **Diseño responsivo:** Revisada la visualización móvil a `375px` de ancho, sin desbordamiento horizontal ni errores en consola.
-- **Accesibilidad:** Lighthouse, categoria de accesibilidad con 90% en Inicio y en las demás vistas revisadas.
+- **Accesibilidad:** Lighthouse, categoria de accesibilidad con `90%` en Inicio y en las demás vistas revisadas.
 
 ## Estado del proyecto
 
-- Sprint actual: Sprint 3
-- Última actualización: 3 de diciembre de 2026
+- **Sprint actual:** Sprint 3
+- **Última actualización:** 4 de diciembre de 2026
 
 ## Tablero Kanban
 
-Enlace al tablero: https://trello.com/invite/b/6a7dd26c5f91dc253e750160/ATTIc3e52326d5f21e7cf5f390e0e5718ad33A1C425B/valle-de-silicona-frontend
+- **Enlace al tablero:** `https://trello.com/invite/b/6a7dd26c5f91dc253e750160/ATTIc3e52326d5f21e7cf5f390e0e5718ad33A1C425B/valle-de-silicona-frontend`
 
 ## Enlace de despliegue
 
-- Sitio estático: https://vicenkks.github.io/Valle-de-Silicona/
-- Aplicación React: https://vicenkks.github.io/Valle-de-Silicona/aplicacion/
+- **Sitio estático:** `https://vicenkks.github.io/Valle-de-Silicona/`
+- **Aplicación React:** `https://vicenkks.github.io/Valle-de-Silicona/aplicacion/`
