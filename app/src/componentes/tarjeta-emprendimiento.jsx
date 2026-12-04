@@ -1,10 +1,15 @@
-export default function TarjetaEmprendimiento({ titulo, descripcion, imagen }) {
+export default function TarjetaEmprendimiento({
+  titulo,
+  descripcion,
+  imagen,
+  alt,
+}) {
   return (
     <article className="tarjeta">
       {imagen && (
         <img
           src={imagen}
-          alt={`Imagen de ${titulo}`}
+          alt={alt || titulo || ""}
         />
       )}
       <div className="cuerpo">

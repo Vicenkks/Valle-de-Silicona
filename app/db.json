@@ -10,7 +10,7 @@
       "enlaceTexto": "Ver ficha de ruta",
       "enlaceUrl": "/rutas/3",
       "imagen": "img/pesca-salmones.jpg",
-      "alt": "Dos personas pescando en el río Toltén",
+      "alt": "Tres pescadores con chalecos salvavidas sosteniendo dos grandes salmones chinook en la orilla del río Toltén junto a un bote inflable rojo",
       "latitud": -39.0356,
       "longitud": -73.0586
     },
@@ -24,7 +24,7 @@
       "enlaceTexto": "Ver ficha de ruta",
       "enlaceUrl": "/rutas/4",
       "imagen": "img/parque-conguillio.jpg",
-      "alt": "Araucarias y paisaje volcánico en el Parque Nacional Conguillío",
+      "alt": "Araucaria en primer plano con vista panorámica al lago Conguillío y al cono nevado del volcán Llaima bajo un cielo azul despejado",
       "latitud": -38.652,
       "longitud": -71.638
     },
@@ -38,7 +38,7 @@
       "enlaceTexto": "Ver ficha de ruta",
       "enlaceUrl": "/rutas/5",
       "imagen": "img/termas-conaripe.jpg",
-      "alt": "Termas rodeadas de vegetación en Coñaripe",
+      "alt": "Piscina termal humeante junto a pasarelas techadas de madera roja con cubiertas vegetales y helechos nativos en las Termas de Coñaripe",
       "latitud": -39.591,
       "longitud": -71.969
     },
@@ -54,7 +54,7 @@
       "latitud": -39.145,
       "longitud": -71.715,
       "imagen": "img/huerquehue-lago-toro.jpg",
-      "alt": "Lago Toro rodeado de bosque en el Parque Nacional Huerquehue",
+      "alt": "Vista aérea del lago Toro de aguas azules rodeado por cerros cubiertos de bosque nativo y araucarias en el Parque Nacional Huerquehue",
       "credito": {
         "autor": "Falk2",
         "licencia": "CC BY-SA 4.0",
@@ -73,7 +73,7 @@
       "latitud": -38.723,
       "longitud": -72.587,
       "imagen": "img/cerro-nielol.jpg",
-      "alt": "Sendero entre árboles en el Cerro Ñielol",
+      "alt": "Sendero de tierra cubierto de hojas secas entre árboles nativos y follaje verde en el Monumento Natural Cerro Ñielol",
       "credito": {
         "autor": "Jorge Manriquez P.",
         "licencia": "CC BY-SA 3.0",
@@ -92,7 +92,7 @@
       "latitud": -39.201,
       "longitud": -71.826,
       "imagen": "img/ojos-del-caburgua.jpg",
-      "alt": "Cascada sobre una poza de agua turquesa en Ojos del Caburgua",
+      "alt": "Cascadas de espuma blanca cayendo hacia una poza de agua cristalina color turquesa rodeada de vegetación y miradores de madera en Ojos del Caburgua",
       "credito": {
         "autor": "Draceane",
         "licencia": "CC BY-SA 4.0",
@@ -111,7 +111,7 @@
       "latitud": -38.645,
       "longitud": -71.69,
       "imagen": "img/araucaria-madre.jpg",
-      "alt": "Tronco de la Araucaria Madre visto desde abajo",
+      "alt": "Vista en contrapicado desde la base del grueso tronco cubierto de musgo de la Araucaria Madre elevándose hacia su copa en Conguillío",
       "credito": {
         "autor": "O.gomez01",
         "licencia": "CC BY-SA 4.0",
@@ -130,7 +130,7 @@
       "latitud": -38.639,
       "longitud": -71.704,
       "imagen": "img/laguna-captren.jpg",
-      "alt": "Laguna Captrén con aguas verdes y patos",
+      "alt": "Superficie verde de la laguna Captrén con troncos sumergidos visibles bajo el agua y patos silvestres nadando cerca de la orilla",
       "credito": {
         "autor": "Jaimitop",
         "licencia": "CC BY-SA 4.0",
@@ -149,7 +149,7 @@
       "latitud": -39.158,
       "longitud": -71.73,
       "imagen": "img/huerquehue-san-sebastian.jpg",
-      "alt": "Araucarias en un mirador del sendero al cerro San Sebastián",
+      "alt": "Dos araucarias en primer plano con vista a cumbres rocosas y valles boscosos desde el sendero al cerro San Sebastián en Huerquehue",
       "credito": {
         "autor": "Rodolfo Andres Sanchez S.",
         "licencia": "CC BY-SA 4.0",
@@ -168,7 +168,7 @@
       "latitud": -39.26,
       "longitud": -71.705,
       "imagen": "img/santuario-el-cani.jpg",
-      "alt": "Laguna Las Totoras rodeada de araucarias en el Santuario El Cañi",
+      "alt": "Aguas verdosas de la laguna Las Totoras reflejando una ladera cubierta de araucarias y bosque nativo en el Santuario El Cañi",
       "credito": {
         "autor": "LRCLC",
         "licencia": "CC BY-SA 4.0",
@@ -187,7 +187,7 @@
       "latitud": -37.827,
       "longitud": -73.035,
       "imagen": "img/piedra-del-aguila.jpg",
-      "alt": "Araucarias en el mirador Piedra del Águila al atardecer",
+      "alt": "Araucarias junto al roquerío del mirador Piedra del Águila con cadenas montañosas cubiertas de neblina al atardecer en el Parque Nacional Nahuelbuta",
       "credito": {
         "autor": "Gnzlndrs",
         "licencia": "CC BY-SA 4.0",
@@ -206,7 +206,7 @@
       "latitud": -37.8,
       "longitud": -72.98,
       "imagen": "img/nahuelbuta.jpg",
-      "alt": "Bosque de araucarias en el Parque Nacional Nahuelbuta",
+      "alt": "Vista hacia las copas de altos árboles nativos y araucarias en contraluz dentro del bosque del Parque Nacional Nahuelbuta",
       "credito": {
         "autor": "m.sanhuezacelsi",
         "licencia": "CC BY-SA 2.0",
@@ -225,7 +225,7 @@
       "latitud": -38.215,
       "longitud": -71.735,
       "imagen": "img/salto-malleco.jpg",
-      "alt": "Salto Malleco cayendo por una quebrada rocosa",
+      "alt": "Cascada Salto Malleco cayendo por un acantilado rocoso iluminado por la luz dorada del sol hacia una poza oscura rodeada de vegetación",
       "credito": {
         "autor": "Yiyo Zamorano",
         "licencia": "CC BY-SA 4.0",
@@ -244,7 +244,7 @@
       "latitud": -38.365,
       "longitud": -71.555,
       "imagen": "img/crater-navidad.jpg",
-      "alt": "Letrero que indica el sendero al Cráter Navidad sobre arena volcánica",
+      "alt": "Letrero de madera con flecha azul y texto amarillo indicando Cráter Navidad sobre una ladera de arena volcánica oscura en Malalcahuello",
       "credito": {
         "autor": "ManRay2025",
         "licencia": "CC BY-SA 4.0",
@@ -263,7 +263,7 @@
       "latitud": -39.44,
       "longitud": -71.895,
       "imagen": "img/volcan-villarrica.jpg",
-      "alt": "Volcán Villarrica nevado",
+      "alt": "Cumbre nevada con grietas glaciares del volcán Villarrica vista sobre rocas volcánicas bajo un cielo azul despejado",
       "credito": {
         "autor": "Natalia Reyes Escobar",
         "licencia": "CC BY-SA 4.0",
@@ -282,7 +282,7 @@
       "latitud": -38.43,
       "longitud": -71.56,
       "imagen": "img/piedra-santa.jpg",
-      "alt": "Volcán Lonquimay visto desde el sendero Piedra Santa",
+      "alt": "Araucaria solitaria en medio de una pradera verde con el volcán Lonquimay parcialmente nevado al fondo desde el sendero Piedra Santa",
       "credito": {
         "autor": "Yiyo Zamorano",
         "licencia": "CC BY-SA 4.0",
@@ -297,6 +297,7 @@
       "descripcion": "Feria de productos locales y preparaciones tradicionales en Teodoro Schmidt. Consulta los días y horarios antes de visitar.",
       "etiqueta": "Gastronomía",
       "imagen": "img/feria-rain-mapu.jpg",
+      "alt": "Letrero de madera en la entrada de la Feria de Productos Locales Rain Mapu con visitantes frente al pabellón en Teodoro Schmidt",
       "latitud": -38.999,
       "longitud": -73.091
     },
@@ -306,6 +307,7 @@
       "descripcion": "Un espacio para conocer productos, artesanía y sabores de la región. Ubicación: Temuco.",
       "etiqueta": "Comercio local",
       "imagen": "img/mercado-modelo.jpg",
+      "alt":"Fachada exterior del Centro Mercado Modelo de Temuco con techo abovedado, banderas chilenas y locales comerciales en la entrada",
       "latitud": -38.739,
       "longitud": -72.595
     },
@@ -315,6 +317,7 @@
       "descripcion": "Infórmate en los puntos turísticos locales antes de recorrer la comuna.",
       "etiqueta": "Turismo local",
       "imagen": "img/centro-villarrica.jpg",
+      "alt":"Vista panorámica de la ciudad de Villarrica iluminada al atardecer a orillas del lago Villarrica con el volcán nevado de fondo",
       "latitud": -39.282,
       "longitud": -72.229
     },
@@ -324,6 +327,7 @@
       "descripcion": "Feria tradicional de Temuco con productos del campo, artesanía y cocinerías.",
       "etiqueta": "Comercio local",
       "imagen": "img/feria-pinto.jpg",
+      "alt":"Puestos cubiertos con frutas, verduras y compradores transitando bajo la estructura metálica de la Feria Pinto en Temuco",
       "latitud": -38.733,
       "longitud": -72.58
     }
@@ -337,7 +341,7 @@
       "enlaceTexto": "Consultar en Sernatur",
       "enlaceUrl": "https://www.sernatur.cl/",
       "imagen": "img/descenso-rio-tolten.jpg",
-      "alt": "Descenso en balsa por el río Toltén"
+      "alt": "Grupo de personas con chalecos salvavidas remando en una balsa azul de rafting mientras salpican agua en el río Toltén"
     },
     {
       "id": 2,
@@ -345,7 +349,7 @@
       "descripcion": "Pregunta por beneficios para estadías de varias noches y por las condiciones de cancelación. Prefiere alojamientos que informen claramente sus servicios.",
       "etiqueta": "Alojamiento",
       "imagen": "img/cabana-bosque.jpg",
-      "alt": "Cabaña de madera rodeada de bosque en el sur de Chile",
+      "alt": "Cabaña rústica de madera de dos pisos con techo curvo y terraza elevada rodeada de pradera verde y bosque nativo",
       "credito": {
         "autor": "Falk2",
         "licencia": "CC BY-SA 4.0",
@@ -360,7 +364,7 @@
       "enlaceTexto": "Ver emprendimientos",
       "enlaceUrl": "/emprendimientos",
       "imagen": "img/feria-pinto.jpg",
-      "alt": "Puestos de frutas y verduras en la Feria Pinto de Temuco"
+      "alt": "Puestos cubiertos con frutas, verduras y compradores transitando bajo la estructura metálica de la Feria Pinto en Temuco"
     },
     {
       "id": 4,
@@ -368,7 +372,7 @@
       "descripcion": "En Pucón y Villarrica hay arriendos por hora o por día. Pregunta por tarifas para grupos y exige chaleco salvavidas en el lago.",
       "etiqueta": "Aventura",
       "imagen": "img/kayak-lago-villarrica.jpg",
-      "alt": "Persona remando en kayak en el lago Villarrica",
+      "alt": "Persona de espaldas con chaleco salvavidas azul remando en un kayak amarillo sobre el lago Villarrica frente a cerros cordilleranos",
       "credito": {
         "autor": "Marco Antonio Correa Flores",
         "licencia": "CC BY-SA 3.0",
@@ -381,7 +385,7 @@
       "descripcion": "Varias termas de la zona ofrecen precios especiales en días de semana o fuera de temporada. Confirma horarios y reserva con anticipación.",
       "etiqueta": "Bienestar",
       "imagen": "img/termas-conaripe.jpg",
-      "alt": "Termas rodeadas de vegetación en Coñaripe"
+      "alt": "Piscina termal humeante junto a pasarelas techadas de madera roja con cubiertas vegetales y helechos nativos en las Termas de Coñaripe"
     }
   ],
   "resenas": [
